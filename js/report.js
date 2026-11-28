@@ -281,15 +281,29 @@
         icon: L.divIcon({ className: 'pin-wrap', iconSize: [44, 54], iconAnchor: [22, 48],
           html: '<div class="pin pin--new" style="--c:#1d4ed8"><span class="pin__pulse"></span><span class="pin__body">' + icon('plus') + '</span></div>' })
       }).addTo(map);
-      temp.on('dragend', function () { if (draft) draft.latlng = toArr(temp.getLatLng()); });
+      temp.on('dragend', function () { if (draft) { draft.latlng = toArr(temp.getLatLng()); findAddress(); } });
     } else {
       temp.setLatLng(latlng);
     }
     if (!draft) openForm();
     draft.latlng = toArr(temp.getLatLng());
+    findAddress();
     var z = Math.max(map.getZoom(), 17), size = map.getSize();
     var shift = window.matchMedia('(max-width: 760px)').matches ? [0, size.y / 2 - Math.max(150, size.y * 0.2)] : [60, 0];
-    map.flyTo(map.unproject(map.project(latlng, z).add(shift), z), z, { duration: 0.8 });
+    if (BB.moveTo) BB.moveTo(map.unproject(map.project(latlng, z).add(shift), z), z);
+    else map.flyTo(map.unproject(map.project(latlng, z).add(shift), z), z, { duration: 0.8 });
+  }
+  /* Адрес места по координатам (OpenStreetMap) — показываем в форме и сохраняем вместе с меткой */
+  function findAddress() {
+    if (!draft || !BB.geocode) return;
+    var d = draft, ll = d.latlng;
+    d.address = '';
+    var el = $('rAddr'); if (el) el.textContent = ll[0].toFixed(5) + ', ' + ll[1].toFixed(5);
+    BB.geocode(ll).then(function (a) {
+      if (!a || draft !== d || d.latlng !== ll) return;
+      d.address = a;
+      var el2 = $('rAddr'); if (el2) el2.textContent = a;
+    });
   }
   function useMyLocation() {
     if (!navigator.geolocation) { BB.toast(t('geoFail')); return; }
@@ -318,13 +332,15 @@
     var name = '';
     try { name = localStorage.getItem('bb-name') || ''; } catch (e) { /* ок */ }
     content.innerHTML = '<form class="rform" id="rform">' +
-      '<div class="rform__head rv" style="--i:0"><h2>' + esc(t('formTitle')) + '</h2><p>' + esc(t('dragHint')) + '</p></div>' +
+      '<div class="rform__head rv" style="--i:0"><h2>' + esc(t('formTitle')) + '</h2><p>' + esc(t('dragHint')) + '</p>' +
+        '<p class="rform__addr">' + icon('map-pin') + '<span id="rAddr" aria-live="polite"></span></p></div>' +
       sec(1, 'sevQ', '<div class="rchips">' + chips('sev', sev, 'radio', ['bad']) + '</div>') +
       sec(2, 'typeQ', '<div class="rchips">' + chips('cat', C, 'radio') + '</div>') +
       sec(3, 'problemsQ', '<div class="rchips">' + chips('prob', P, 'checkbox') + '</div>') +
       sec(4, 'whoQ', '<div class="rchips">' + chips('who', G, 'checkbox') + '</div>') +
       sec(5, 'titleQ', '<input id="rTitle" maxlength="80" placeholder="' + esc(t('titlePh')) + '">' +
-        '<textarea id="rText" maxlength="600" placeholder="' + esc(t('textPh')) + '"></textarea>') +
+        '<div class="mic-wrap"><textarea id="rText" maxlength="600" placeholder="' + esc(t('textPh')) + '" aria-label="' + esc(t('textPh')) + '"></textarea>' +
+        (BB.micBtn ? BB.micBtn('rText') : '') + '</div>') +
       '<div class="rv" style="--i:6"><label class="rphoto"><input type="file" id="rPhoto" accept="image/*">' +
         '<span>' + icon('camera') + '<span id="rPhotoLbl">' + esc(t('photoBtn')) + '</span></span></label><div class="rphoto__preview" id="rPreview"></div></div>' +
       '<div class="rv" style="--i:7"><input id="rName" maxlength="40" placeholder="' + esc(t('namePh')) + '" value="' + esc(name) + '"></div>' +
@@ -382,7 +398,7 @@
     submitReport({
       id: 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), user: true,
       category: cat, status: status, problems: all('prob'), affects: affects, latlng: draft.latlng,
-      title: $('rTitle').value.trim() || defaultTitle(cat), address: '', text: $('rText').value.trim(),
+      title: $('rTitle').value.trim() || defaultTitle(cat), address: draft.address || '', text: $('rText').value.trim(),
       photo: draft.photo || '', author: author, checked: new Date().toISOString().slice(0, 10), comments: [],
       review: 'pending', confirms: [], uid: BB.uid
     });
@@ -423,6 +439,7 @@
   /* Конфетти, когда метку одобрили */
   BB.celebrate = function () { celebrate(); };
   function celebrate() {
+    if (BB.reduceMotion && BB.reduceMotion()) return;                    // «Анимация: выключена» — без конфетти
     var box = document.createElement('div'), colors = ['#1d4ed8', '#93b4fb', '#16a34a', '#d97706', '#0f172a'];
     box.className = 'confetti';
     for (var i = 0; i < 18; i++) {
@@ -445,8 +462,7 @@
     if (placing || draft) stopPlacing();
     else if (openId) closePending();
   });
-  document.addEventListener('bb:introstart', function () { if (placing || draft) stopPlacing(); if (openId) closePending(); });
-  document.addEventListener('bb:introdone', function () {
+  document.addEventListener('bb:ready', function () {
     Object.keys(pending).forEach(function (id) { pending[id].m.addTo(map); });
   });
   document.addEventListener('bb:lang', function () {

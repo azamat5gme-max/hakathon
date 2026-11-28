@@ -9,7 +9,7 @@ window.LANGS = [
 window.I18N = {
   ru: {
     pageTitle: 'Infranalysis — карта доступности', dateLocale: 'ru-RU', brand: 'Infranalysis',
-    statPoints: 'точек', statIssues: 'проблем', statComments: 'отзывов', intro: 'Интро',
+    statPoints: 'точек', statIssues: 'проблем', statComments: 'отзывов',
     sideToggle: 'Фильтры и список', show: 'Что показывать', barrierFor: 'Для кого барьер', legend: 'Легенда', places: 'Точки',
     all: 'Все', empty: 'Ничего не найдено — включите фильтры', problemsN: 'проблем: {n}', groupToast: 'Показываю карту глазами: {g}',
     photoSoon: 'Фото появится после обхода', openMaps: 'Открыть в картах', checked: 'Проверено: {d}',
@@ -34,24 +34,13 @@ window.I18N = {
     badHead: 'Эти места лучше обойти или подготовиться заранее ({who}):', noBad: 'Отличная новость — серьёзных барьеров не нашли',
     instead: 'Вместо «{a}» удобнее: **{b}** (~{d} м).',
     quick: ['Куда можно на коляске?', 'Где погулять с детской коляской?', 'Удобные места для пожилых', 'Какие места лучше обойти?', 'Какая остановка удобная?', 'Как оставить отзыв?'],
-    fTop: 'Версия для слабовидящих · КЫР | РУС | ENG', fLogo: 'Городской портал',
-    fNav: '<a>Главная</a><a>Новости</a><a>Услуги</a><a>Контакты</a>',
-    fH1: 'Добро пожаловать на городской портал', fP: 'Информация о городской инфраструктуре, транспорте и общественных местах.',
-    fC1t: 'Новости', fC1p: 'Плановые работы на остановках общественного транспорта.',
-    fC2t: 'Приём граждан', fC2p: 'Только лично, 3 этаж. Лифта нет.',
-    fC3t: 'Доступная среда', fC3p: 'Раздел находится в разработке… с 2015 года.',
-    fAlert: 'Обнаружено вмешательство в систему…', fFooter: '© 2026 Городской портал. Все права защищены.',
-    term: ['> подключение к городскому порталу... OK', '> проверка: удобен ли город для всех людей...', '> найдено барьеров: {n}',
-      '!> пандусы на входах: НЕ НАЙДЕНО', '!> доступ для колясок: ОТКАЗАНО', '!> вердикт: сайт ПЛОХОЙ — он забыл про людей', '> взлом системы... ██████████ 100%'],
-    hackSub: 'Этот сайт взломан, потому что он был <b class="hack__bad">плохим</b>.',
-    hackWhy: 'Он не замечал тех, кому трудно ходить по городу: людей на колясках, пожилых и мам с колясками. Мы это исправили — теперь город <b>для всех</b>.',
-    skip: 'Пропустить', hackBtn: 'Следующий слайд ›'
+    close: 'Закрыть'
   },
 
   ky: {
     pageTitle: 'Infranalysis — жеткиликтүүлүк картасы', dateLocale: 'ky-KG', brand: 'Infranalysis',
     months: ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'],
-    statPoints: 'жер', statIssues: 'көйгөй', statComments: 'пикир', intro: 'Интро',
+    statPoints: 'жер', statIssues: 'көйгөй', statComments: 'пикир',
     sideToggle: 'Чыпкалар жана тизме', show: 'Эмнени көрсөтүү', barrierFor: 'Тоскоолдук кимге', legend: 'Белгилер', places: 'Жерлер',
     all: 'Баары', empty: 'Эч нерсе табылган жок — чыпкаларды күйгүзүңүз', problemsN: 'көйгөй: {n}', groupToast: 'Картаны көрсөтөм: {g}',
     photoSoon: 'Сүрөт текшерүүдөн кийин кошулат', openMaps: 'Картада ачуу', checked: 'Текшерилди: {d}',
@@ -76,23 +65,12 @@ window.I18N = {
     badHead: 'Бул жерлерди айланып өтүңүз же алдын ала даярданыңыз ({who}):', noBad: 'Жакшы кабар — олуттуу тоскоолдук табылган жок',
     instead: '«{a}» ордуна ыңгайлуураак: **{b}** (~{d} м).',
     quick: ['Майыптар арабачасы менен кайда барса болот?', 'Бала арабасы менен кайда сейилдейм?', 'Улгайгандарга ыңгайлуу жерлер', 'Кайсы жерлерди айланып өтүү керек?', 'Кайсы аялдама ыңгайлуу?', 'Пикирди кантип калтырам?'],
-    fTop: 'Көзү начарлар үчүн версия · КЫР | РУС | ENG', fLogo: 'Шаардык портал',
-    fNav: '<a>Башкы бет</a><a>Жаңылыктар</a><a>Кызматтар</a><a>Байланыш</a>',
-    fH1: 'Шаардык порталга кош келиңиз', fP: 'Шаардын инфраструктурасы, транспорту жана коомдук жайлары тууралуу маалымат.',
-    fC1t: 'Жаңылыктар', fC1p: 'Коомдук транспорт аялдамаларында пландуу иштер.',
-    fC2t: 'Жарандарды кабыл алуу', fC2p: 'Жеке гана, 3-кабат. Лифт жок.',
-    fC3t: 'Жеткиликтүү чөйрө', fC3p: 'Бөлүм иштелип жатат… 2015-жылдан бери.',
-    fAlert: 'Системага кийлигишүү аныкталды…', fFooter: '© 2026 Шаардык портал. Бардык укуктар корголгон.',
-    term: ['> шаардык порталга туташуу... OK', '> текшерүү: шаар бардык адамдарга ыңгайлуубу...', '> тоскоолдук табылды: {n}',
-      '!> кире бериштеги пандустар: ТАБЫЛГАН ЖОК', '!> арабачалар үчүн кирүү: ЧЕТКЕ КАГЫЛДЫ', '!> өкүм: сайт ЖАМАН — ал адамдарды унуткан', '> системаны бузуу... ██████████ 100%'],
-    hackSub: 'Бул сайт бузулду, анткени ал <b class="hack__bad">жаман</b> болчу.',
-    hackWhy: 'Ал шаарда жүрүү кыйын болгондорду байкаган эмес: майыптар арабачасындагыларды, улгайгандарды жана бала арабасы менен жүргөн апаларды. Биз муну оңдодук — эми шаар <b>баары үчүн</b>.',
-    skip: 'Өткөрүп жиберүү', hackBtn: 'Кийинки слайд ›'
+    close: 'Жабуу'
   },
 
   en: {
     pageTitle: 'Infranalysis — accessibility map', dateLocale: 'en-GB', brand: 'Infranalysis',
-    statPoints: 'places', statIssues: 'problems', statComments: 'reviews', intro: 'Intro',
+    statPoints: 'places', statIssues: 'problems', statComments: 'reviews',
     sideToggle: 'Filters & list', show: 'Show', barrierFor: 'Barrier for', legend: 'Legend', places: 'Places',
     all: 'Everyone', empty: 'Nothing found — turn on some filters', problemsN: 'problems: {n}', groupToast: 'Showing the map for: {g}',
     photoSoon: 'Photo coming after the survey', openMaps: 'Open in maps', checked: 'Checked: {d}',
@@ -117,18 +95,7 @@ window.I18N = {
     badHead: 'Better avoid these places or prepare in advance ({who}):', noBad: 'Good news — no serious barriers found',
     instead: 'Instead of “{a}”, try: **{b}** (~{d} m).',
     quick: ['Where can I go in a wheelchair?', 'Where can I walk with a stroller?', 'Places good for elderly people', 'Which places should I avoid?', 'Which bus stop is accessible?', 'How do I leave a review?'],
-    fTop: 'Version for the visually impaired · КЫР | РУС | ENG', fLogo: 'City Portal',
-    fNav: '<a>Home</a><a>News</a><a>Services</a><a>Contacts</a>',
-    fH1: 'Welcome to the city portal', fP: 'Information about city infrastructure, transport and public places.',
-    fC1t: 'News', fC1p: 'Scheduled works at public transport stops.',
-    fC2t: 'Citizen reception', fC2p: 'In person only, 3rd floor. No elevator.',
-    fC3t: 'Accessible environment', fC3p: 'Section under development… since 2015.',
-    fAlert: 'System intrusion detected…', fFooter: '© 2026 City Portal. All rights reserved.',
-    term: ['> connecting to the city portal... OK', '> checking: is the city comfortable for everyone...', '> barriers found: {n}',
-      '!> ramps at entrances: NOT FOUND', '!> wheelchair access: DENIED', '!> verdict: the site is BAD — it forgot about people', '> hacking the system... ██████████ 100%'],
-    hackSub: 'This site was hacked because it was <b class="hack__bad">bad</b>.',
-    hackWhy: 'It ignored the people who find it hard to get around the city: wheelchair users, elderly people and parents with strollers. We fixed that — now the city is <b>for everyone</b>.',
-    skip: 'Skip', hackBtn: 'Next slide ›'
+    close: 'Close'
   }
 };
 
@@ -153,11 +120,24 @@ window.I18N = {
       if (v && typeof v === 'object' && !Array.isArray(v)) return v[lang] !== undefined ? v[lang] : v.ru;
       return v;
     },
+    /* То же, но на заданном языке (для письма в мэрию, озвучки и выгрузки данных) */
+    TL: function (v, l) {
+      if (v && typeof v === 'object' && !Array.isArray(v)) return v[l] !== undefined ? v[l] : v.ru;
+      return v;
+    },
+    tl: function (key, l, vars) {
+      var d = window.I18N[l] || window.I18N.ru, s = d[key] !== undefined ? d[key] : window.I18N.ru[key];
+      if (typeof s !== 'string') return s === undefined ? key : s;
+      return vars ? s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] !== undefined ? vars[k] : ''; }) : s;
+    },
     apply: function () {
       document.documentElement.lang = lang;
       document.title = BBI.t('pageTitle');
       document.querySelectorAll('[data-i18n]').forEach(function (el) { el.innerHTML = BBI.t(el.getAttribute('data-i18n')); });
       document.querySelectorAll('[data-i18n-ph]').forEach(function (el) { el.placeholder = BBI.t(el.getAttribute('data-i18n-ph')); });
+      document.querySelectorAll('[data-i18n-label]').forEach(function (el) {     // кнопки-иконки: подпись для экранного диктора
+        var v = BBI.t(el.getAttribute('data-i18n-label')); el.setAttribute('aria-label', v); el.title = v;
+      });
     },
     set: function (l) {
       if (!window.I18N[l]) return;

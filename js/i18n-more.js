@@ -1,0 +1,175 @@
+/* ================= ПЕРЕВОДЫ: удобство, поиск, обращение в мэрию, данные для города, «О проекте» =================
+   Чтобы поправить текст — найдите ключ и измените его в нужном языке. */
+Object.assign(window.I18N.ru, {
+  a11yBtn: 'Удобство', aboutBtn: 'О проекте', langLabel: 'Язык', skipLink: 'Перейти к поиску и списку мест',
+
+  a11yTitle: 'Удобство просмотра', a11yText: 'Размер текста', a11yTextM: 'Обычный', a11yTextL: 'Крупный', a11yTextXL: 'Очень крупный',
+  a11yContrast: 'Контраст', a11yContrastN: 'Обычный', a11yContrastH: 'Высокий', a11yTheme: 'Цвет сайта',
+  a11yMotion: 'Анимация', a11yMotionOn: 'Включена', a11yMotionOff: 'Выключена', a11yLang: 'Язык',
+  a11yNote: 'Настройки сохраняются на этом устройстве. Сайтом можно пользоваться с клавиатуры: Tab — дальше, Enter — открыть, Esc — закрыть.',
+  a11yReset: 'Сбросить настройки', a11yAbout: 'О проекте и помощь',
+
+  listen: 'Озвучить', listenStop: 'Остановить', listenRu: 'На этом устройстве нет кыргызского голоса — читаю по-русски',
+  micStart: 'Сказать голосом', micOn: 'Говорите… Нажмите ещё раз, чтобы закончить', micFail: 'Микрофон недоступен',
+
+  findPh: 'Поиск: улица, место, проблема', findLabel: 'Поиск по карте', nearBtn: 'Рядом со мной', nearOn: 'Сначала — места рядом с вами',
+  nearFail: 'Не удалось определить местоположение. Разрешите доступ к геолокации в настройках браузера.',
+  youHere: 'Вы здесь', noFound: 'По запросу «{q}» ничего не найдено', unitM: 'м', unitKm: 'км',
+  legendHint: 'Нажмите, чтобы скрыть или показать', nearbyTitle: 'Рядом удобнее',
+
+  share: 'Поделиться', linkCopied: 'Ссылка скопирована', appealBtn: 'Обращение в мэрию', routeBtn: 'Маршрут',
+  coordsLbl: 'Координаты', cNoteCloud: 'Отзыв увидят все посетители карты.',
+
+  apTitle: 'Обращение о барьере', apIntro: 'Текст обращения уже готов. Проверьте его, впишите своё имя и контакты и отправьте.',
+  apTo: 'Кому', apToDefault: 'Мэрия города Бишкек', apFrom: 'От кого', apFromPh: 'Ваше имя, телефон или e-mail', apLang: 'Язык письма',
+  apCopy: 'Копировать', apCopied: 'Текст скопирован', apEmail: 'Почта', apPrint: 'Печать / PDF', apShare: 'Отправить',
+  apWhere: 'Куда отправить: письменно — в общественную приёмную мэрии или в администрацию своего района, а также через официальные онлайн-каналы мэрии. Сохраните номер, который присвоят обращению.',
+  apL_to: 'Кому', apL_from: 'От', apL_date: 'Дата', apL_head: 'ОБРАЩЕНИЕ',
+  apL_sub: 'об устранении барьера для людей с инвалидностью и маломобильных граждан',
+  apL_ask: 'Прошу принять меры по устранению барьера, который мешает людям свободно передвигаться по городу.',
+  apL_place: 'Место', apL_addr: 'Адрес', apL_coords: 'Координаты', apL_problems: 'Что мешает', apL_who: 'Кому мешает',
+  apL_checkedVol: 'Проверено волонтёрами: {d}.', apL_checkedUser: 'Сообщение жителя от {d}, подтвердили ещё {n} чел.',
+  apL_link: 'Фото и подробности на карте', apL_noAddr: 'см. координаты',
+  apL_law: 'Кыргызская Республика в 2019 году ратифицировала Конвенцию ООН о правах лиц с инвалидностью; её статья 9 обязывает обеспечить доступ к зданиям, транспорту и улицам. Этого же требует законодательство Кыргызской Республики о правах и гарантиях лиц с инвалидностью.',
+  apL_reply: 'Прошу сообщить, какие меры будут приняты и в какие сроки.', apL_sign: 'С уважением,',
+
+  forCity: 'Для городских служб', forCityHint: 'Все данные карты открыты: скачайте их или распечатайте отчёт.',
+  exCsv: 'Таблица Excel', exGeo: 'GeoJSON для ГИС', exPrint: 'Отчёт: печать / PDF', exDone: 'Файл сохранён', exEmpty: 'Пока нет данных для выгрузки',
+  prioTitle: 'Исправить в первую очередь', prioHint: 'С учётом тяжести барьера, числа затронутых групп людей и подтверждений жителей',
+  csvHead: ['ID', 'Название', 'Адрес', 'Широта', 'Долгота', 'Тип места', 'Статус', 'Что мешает', 'Кому мешает', 'Подтверждений', 'Отзывов', 'Источник', 'Дата', 'Фото', 'Ссылка'],
+  srcUser: 'житель', srcVol: 'волонтёры', yes: 'да', no: 'нет',
+  rpTitle: 'Отчёт о барьерах доступности', rpDate: 'Дата отчёта: {d}', rpTotals: 'Мест на карте: {n} · с барьерами: {b} · от жителей: {u}',
+  rpList: 'Места, которые нужно исправить (сначала самые важные)', rpCols: ['№', 'Место', 'Адрес / координаты', 'Статус', 'Что мешает', 'Кому мешает', 'Подтв.'],
+  rpFoot: 'Источник: Infranalysis — открытая карта доступности. Картография © участники OpenStreetMap.',
+
+  abTitle: 'О проекте', abWelcome: 'Добро пожаловать!',
+  abLead: 'Infranalysis — открытая карта доступности Бишкека. На ней отмечены места, где трудно пройти людям на колясках, пожилым людям и родителям с детскими колясками, — и места, где удобно.',
+  abHowTitle: 'Как пользоваться',
+  abStep1: 'Найдите место: поиск, фильтры и кнопка «Рядом со мной». Зелёный — удобно, жёлтый — есть трудности, красный — не пройти.',
+  abStep2: 'Сообщите о барьере: нажмите «Сообщить о барьере», отметьте место на карте и, если можете, добавьте фото.',
+  abStep3: 'Помогите проверить: новая метка появится на карте, когда её подтвердят двое других людей и она пройдёт автоматическую проверку.',
+  abStep4: 'Добейтесь исправления: в карточке места есть готовое обращение в мэрию.',
+  abCity: 'Все данные открыты. В «Статистике» можно скачать таблицу для Excel, файл GeoJSON для ГИС и отчёт для печати со списком мест, которые нужно исправить в первую очередь.',
+  abA11yTitle: 'Доступность сайта',
+  abA11y: 'Кнопка «Удобство»: крупный текст, высокий контраст, тёмная тема, отключение анимации. Карточку места можно прослушать, а отзыв — надиктовать голосом. Всё работает с клавиатуры.',
+  abPrivTitle: 'Личные данные',
+  abPriv: 'Регистрация не нужна. Браузер получает случайный номер, чтобы один человек не мог подтвердить метку дважды. Имя, текст и фото, которые вы отправляете, видят все — не снимайте лица людей и номера машин. Ваше местоположение («Рядом со мной») используется только на вашем устройстве. Голосовой ввод работает через распознавание речи вашего браузера. Рекламы и счётчиков посещений нет.',
+  abDataTitle: 'Данные', abData: 'Карта и адреса: © участники OpenStreetMap. Места и фото: волонтёры и жители Бишкека.',
+  abCode: 'Открытый исходный код', abStart: 'Начать'
+});
+
+Object.assign(window.I18N.ky, {
+  a11yBtn: 'Ыңгайлуулук', aboutBtn: 'Долбоор жөнүндө', langLabel: 'Тил', skipLink: 'Издөөгө жана жерлердин тизмесине өтүү',
+
+  a11yTitle: 'Көрүүгө ыңгайлуулук', a11yText: 'Тексттин өлчөмү', a11yTextM: 'Кадимки', a11yTextL: 'Чоң', a11yTextXL: 'Өтө чоң',
+  a11yContrast: 'Контраст', a11yContrastN: 'Кадимки', a11yContrastH: 'Жогорку', a11yTheme: 'Сайттын түсү',
+  a11yMotion: 'Анимация', a11yMotionOn: 'Күйгүзүлгөн', a11yMotionOff: 'Өчүрүлгөн', a11yLang: 'Тил',
+  a11yNote: 'Жөндөөлөр ушул түзмөктө сакталат. Сайтты клавиатура менен колдонсо болот: Tab — кийинкиге, Enter — ачуу, Esc — жабуу.',
+  a11yReset: 'Жөндөөлөрдү баштапкы абалга келтирүү', a11yAbout: 'Долбоор жөнүндө жана жардам',
+
+  listen: 'Угуу', listenStop: 'Токтотуу', listenRu: 'Бул түзмөктө кыргыз үнү жок — орусча окуйм',
+  micStart: 'Үн менен айтуу', micOn: 'Сүйлөңүз… Бүтүрүү үчүн кайра басыңыз', micFail: 'Микрофон жеткиликсиз',
+
+  findPh: 'Издөө: көчө, жер, көйгөй', findLabel: 'Карта боюнча издөө', nearBtn: 'Жакын жерде', nearOn: 'Адегенде — сизге жакын жерлер',
+  nearFail: 'Жайгашкан жерди аныктоо мүмкүн болгон жок. Браузердин жөндөөлөрүнөн геолокацияга уруксат бериңиз.',
+  youHere: 'Сиз бул жердесиз', noFound: '«{q}» боюнча эч нерсе табылган жок', unitM: 'м', unitKm: 'км',
+  legendHint: 'Жашыруу же көрсөтүү үчүн басыңыз', nearbyTitle: 'Жакын жердеги ыңгайлуу жерлер',
+
+  share: 'Бөлүшүү', linkCopied: 'Шилтеме көчүрүлдү', appealBtn: 'Мэрияга кайрылуу', routeBtn: 'Маршрут',
+  coordsLbl: 'Координаттар', cNoteCloud: 'Пикириңизди картанын бардык колдонуучулары көрөт.',
+
+  apTitle: 'Тоскоолдук боюнча кайрылуу', apIntro: 'Кайрылуунун тексти даяр. Текшерип, атыңызды жана байланышыңызды жазып, жөнөтүңүз.',
+  apTo: 'Кимге', apToDefault: 'Бишкек шаарынын мэриясы', apFrom: 'Кимден', apFromPh: 'Атыңыз, телефонуңуз же e-mail', apLang: 'Каттын тили',
+  apCopy: 'Көчүрүү', apCopied: 'Текст көчүрүлдү', apEmail: 'Почта', apPrint: 'Басып чыгаруу / PDF', apShare: 'Жөнөтүү',
+  apWhere: 'Кайда жөнөтүү керек: жазуу жүзүндө — мэриянын коомдук кабылдамасына же өз райондук администрацияңызга, ошондой эле мэриянын расмий онлайн каналдары аркылуу. Кайрылууга берилген номерди сактап коюңуз.',
+  apL_to: 'Кимге', apL_from: 'Кимден', apL_date: 'Күнү', apL_head: 'КАЙРЫЛУУ',
+  apL_sub: 'майыптыгы бар адамдар жана кыймыл мүмкүнчүлүгү чектелген жарандар үчүн тоскоолдукту жоюу тууралуу',
+  apL_ask: 'Адамдардын шаар боюнча эркин жүрүшүнө тоскоол болгон кедергини жоюу боюнча чара көрүүңүздү суранам.',
+  apL_place: 'Жер', apL_addr: 'Дарек', apL_coords: 'Координаттар', apL_problems: 'Эмне тоскоол', apL_who: 'Кимге тоскоол',
+  apL_checkedVol: 'Волонтёрлор текшерди: {d}.', apL_checkedUser: 'Тургундун {d} күнкү билдирүүсү, дагы {n} адам ырастады.',
+  apL_link: 'Сүрөт жана толук маалымат картада', apL_noAddr: 'координаттарды караңыз',
+  apL_law: 'Кыргыз Республикасы 2019-жылы Майыптыгы бар адамдардын укуктары жөнүндө БУУнун конвенциясын ратификациялаган; анын 9-беренеси имараттарга, транспортко жана көчөлөргө жеткиликтүүлүктү камсыз кылууну талап кылат. Муну Кыргыз Республикасынын майыптыгы бар адамдардын укуктары жана кепилдиктери жөнүндө мыйзамдары да талап кылат.',
+  apL_reply: 'Кандай чаралар жана кайсы мөөнөттө көрүлөрүн билдирүүңүздү суранам.', apL_sign: 'Урматтоо менен,',
+
+  forCity: 'Шаардык кызматтар үчүн', forCityHint: 'Картанын бардык маалыматы ачык: жүктөп алыңыз же отчетту басып чыгарыңыз.',
+  exCsv: 'Excel таблицасы', exGeo: 'ГИС үчүн GeoJSON', exPrint: 'Отчет: басып чыгаруу / PDF', exDone: 'Файл сакталды', exEmpty: 'Азырынча жүктөй турган маалымат жок',
+  prioTitle: 'Биринчи кезекте оңдоо керек', prioHint: 'Тоскоолдуктун оордугу, ал тийген адамдардын топтору жана тургундардын ырастоолору эске алынды',
+  csvHead: ['ID', 'Аталышы', 'Дарек', 'Кеңдик', 'Узундук', 'Жердин түрү', 'Абалы', 'Эмне тоскоол', 'Кимге тоскоол', 'Ырастоолор', 'Пикирлер', 'Булак', 'Күнү', 'Сүрөт', 'Шилтеме'],
+  srcUser: 'тургун', srcVol: 'волонтёрлор', yes: 'ооба', no: 'жок',
+  rpTitle: 'Жеткиликтүүлүк тоскоолдуктары боюнча отчет', rpDate: 'Отчеттун күнү: {d}', rpTotals: 'Картадагы жерлер: {n} · тоскоолдугу бар: {b} · тургундардан: {u}',
+  rpList: 'Оңдоо керек болгон жерлер (адегенде эң маанилүүлөрү)', rpCols: ['№', 'Жер', 'Дарек / координаттар', 'Абалы', 'Эмне тоскоол', 'Кимге тоскоол', 'Ыраст.'],
+  rpFoot: 'Булак: Infranalysis — ачык жеткиликтүүлүк картасы. Картография © OpenStreetMap катышуучулары.',
+
+  abTitle: 'Долбоор жөнүндө', abWelcome: 'Кош келиңиз!',
+  abLead: 'Infranalysis — Бишкектин ачык жеткиликтүүлүк картасы. Анда майыптар арабачасындагы адамдарга, улгайгандарга жана бала арабасы бар ата-энелерге өтүү кыйын болгон жерлер — жана ыңгайлуу жерлер белгиленген.',
+  abHowTitle: 'Кантип колдонуу керек',
+  abStep1: 'Жерди табыңыз: издөө, чыпкалар жана «Жакын жерде» баскычы. Жашыл — ыңгайлуу, сары — кыйынчылыктар бар, кызыл — өтүү мүмкүн эмес.',
+  abStep2: 'Тоскоолдук тууралуу кабарлаңыз: «Тоскоолдук тууралуу кабарлоо» баскычын басып, картадан жерди белгилеңиз жана мүмкүн болсо сүрөт кошуңуз.',
+  abStep3: 'Текшерүүгө жардам бериңиз: жаңы белгини дагы эки адам ырастап, ал автоматтык текшерүүдөн өткөндө картада пайда болот.',
+  abStep4: 'Оңдотуңуз: жердин карточкасында мэрияга даяр кайрылуу бар.',
+  abCity: 'Бардык маалымат ачык. «Статистика» бөлүмүнөн Excel таблицасын, ГИС үчүн GeoJSON файлын жана биринчи кезекте оңдоо керек болгон жерлердин тизмеси менен басып чыгаруучу отчетту жүктөп алса болот.',
+  abA11yTitle: 'Сайттын жеткиликтүүлүгү',
+  abA11y: '«Ыңгайлуулук» баскычы: чоң текст, жогорку контраст, караңгы тема, анимацияны өчүрүү. Жердин карточкасын угууга, пикирди үн менен айтууга болот. Баары клавиатура менен иштейт.',
+  abPrivTitle: 'Жеке маалымат',
+  abPriv: 'Катталуунун кереги жок. Бир адам белгини эки жолу ырастай албашы үчүн браузерге кокус номер берилет. Сиз жөнөткөн ат, текст жана сүрөттү баары көрөт — адамдардын жүзүн жана унаалардын номерин тартпаңыз. Жайгашкан жериңиз («Жакын жерде») сиздин түзмөктө гана колдонулат. Үн менен киргизүү браузериңиздин сөз таануу кызматы аркылуу иштейт. Жарнама жана келүүчүлөрдү эсептегичтер жок.',
+  abDataTitle: 'Маалымат', abData: 'Карта жана даректер: © OpenStreetMap катышуучулары. Жерлер жана сүрөттөр: Бишкектин волонтёрлору жана тургундары.',
+  abCode: 'Ачык булак коду', abStart: 'Баштоо'
+});
+
+Object.assign(window.I18N.en, {
+  a11yBtn: 'Accessibility', aboutBtn: 'About', langLabel: 'Language', skipLink: 'Skip to search and the list of places',
+
+  a11yTitle: 'Display & accessibility', a11yText: 'Text size', a11yTextM: 'Normal', a11yTextL: 'Large', a11yTextXL: 'Extra large',
+  a11yContrast: 'Contrast', a11yContrastN: 'Normal', a11yContrastH: 'High', a11yTheme: 'Colours',
+  a11yMotion: 'Animation', a11yMotionOn: 'On', a11yMotionOff: 'Off', a11yLang: 'Language',
+  a11yNote: 'Settings are saved on this device. You can use the site with a keyboard: Tab to move, Enter to open, Esc to close.',
+  a11yReset: 'Reset settings', a11yAbout: 'About & help',
+
+  listen: 'Listen', listenStop: 'Stop', listenRu: 'No Kyrgyz voice on this device — reading in Russian',
+  micStart: 'Speak instead of typing', micOn: 'Listening… Tap again to finish', micFail: 'Microphone is not available',
+
+  findPh: 'Search: street, place, problem', findLabel: 'Search the map', nearBtn: 'Near me', nearOn: 'Places near you come first',
+  nearFail: 'Couldn’t get your location. Allow location access in your browser settings.',
+  youHere: 'You are here', noFound: 'Nothing found for “{q}”', unitM: 'm', unitKm: 'km',
+  legendHint: 'Tap to hide or show', nearbyTitle: 'Accessible places nearby',
+
+  share: 'Share', linkCopied: 'Link copied', appealBtn: 'Write to the city', routeBtn: 'Directions',
+  coordsLbl: 'Coordinates', cNoteCloud: 'Everyone using the map will see your review.',
+
+  apTitle: 'Letter about a barrier', apIntro: 'The letter is ready. Check it, add your name and contacts, and send it.',
+  apTo: 'To', apToDefault: 'Bishkek City Hall', apFrom: 'From', apFromPh: 'Your name, phone or e-mail', apLang: 'Letter language',
+  apCopy: 'Copy', apCopied: 'Text copied', apEmail: 'E-mail', apPrint: 'Print / PDF', apShare: 'Send',
+  apWhere: 'Where to send it: in writing to the public reception of the City Hall or your district administration, or through the City Hall’s official online channels. Keep the number your letter is given.',
+  apL_to: 'To', apL_from: 'From', apL_date: 'Date', apL_head: 'LETTER OF APPEAL',
+  apL_sub: 'on removing a barrier for people with disabilities and people with limited mobility',
+  apL_ask: 'I ask you to take measures to remove a barrier that prevents people from moving freely around the city.',
+  apL_place: 'Place', apL_addr: 'Address', apL_coords: 'Coordinates', apL_problems: 'Problems', apL_who: 'Affects',
+  apL_checkedVol: 'Checked by volunteers: {d}.', apL_checkedUser: 'Reported by a resident on {d}, confirmed by {n} more people.',
+  apL_link: 'Photo and details on the map', apL_noAddr: 'see coordinates',
+  apL_law: 'In 2019 the Kyrgyz Republic ratified the UN Convention on the Rights of Persons with Disabilities; its Article 9 requires access to buildings, transport and streets. The legislation of the Kyrgyz Republic on the rights and guarantees of persons with disabilities requires the same.',
+  apL_reply: 'Please let me know what measures will be taken and when.', apL_sign: 'Yours faithfully,',
+
+  forCity: 'For city services', forCityHint: 'All map data is open: download it or print a report.',
+  exCsv: 'Excel spreadsheet', exGeo: 'GeoJSON for GIS', exPrint: 'Report: print / PDF', exDone: 'File saved', exEmpty: 'No data to download yet',
+  prioTitle: 'Fix first', prioHint: 'Based on how severe the barrier is, how many groups of people it affects and residents’ confirmations',
+  csvHead: ['ID', 'Name', 'Address', 'Latitude', 'Longitude', 'Place type', 'Status', 'Problems', 'Affects', 'Confirmations', 'Reviews', 'Source', 'Date', 'Photo', 'Link'],
+  srcUser: 'resident', srcVol: 'volunteers', yes: 'yes', no: 'no',
+  rpTitle: 'Accessibility barriers report', rpDate: 'Report date: {d}', rpTotals: 'Places on the map: {n} · with barriers: {b} · from residents: {u}',
+  rpList: 'Places to fix (most important first)', rpCols: ['#', 'Place', 'Address / coordinates', 'Status', 'Problems', 'Affects', 'Conf.'],
+  rpFoot: 'Source: Infranalysis — open accessibility map. Map data © OpenStreetMap contributors.',
+
+  abTitle: 'About the project', abWelcome: 'Welcome!',
+  abLead: 'Infranalysis is an open accessibility map of Bishkek. It shows places that are hard to get through for wheelchair users, elderly people and parents with strollers — and places that are easy.',
+  abHowTitle: 'How to use it',
+  abStep1: 'Find a place: search, filters and the “Near me” button. Green is easy, yellow has difficulties, red is impassable.',
+  abStep2: 'Report a barrier: press “Report a barrier”, mark the spot on the map and add a photo if you can.',
+  abStep3: 'Help verify: a new pin appears on the map after two other people confirm it and it passes an automatic check.',
+  abStep4: 'Get it fixed: every place card has a ready-made letter to the City Hall.',
+  abCity: 'All data is open. In “Statistics” you can download an Excel spreadsheet, a GeoJSON file for GIS and a printable report listing the places to fix first.',
+  abA11yTitle: 'Accessibility of this site',
+  abA11y: 'The “Accessibility” button: large text, high contrast, dark theme, animations off. Place cards can be read aloud and reviews dictated by voice. Everything works with a keyboard.',
+  abPrivTitle: 'Your data',
+  abPriv: 'No sign-up needed. Your browser gets a random number so one person cannot confirm a pin twice. The name, text and photos you send are public — please don’t photograph people’s faces or car number plates. Your location (“Near me”) is used only on your device. Voice input uses your browser’s speech recognition. No ads, no analytics.',
+  abDataTitle: 'Data', abData: 'Map and addresses: © OpenStreetMap contributors. Places and photos: volunteers and residents of Bishkek.',
+  abCode: 'Open source code', abStart: 'Get started'
+});

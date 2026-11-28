@@ -246,9 +246,8 @@
   /* ---------- Запуск ---------- */
   $('rewardsBtn').addEventListener('click', open);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  document.addEventListener('bb:introstart', close);
   document.addEventListener('bb:lang', function () { updateButton(false); if (box && box.classList.contains('is-open')) { render(); loadTop(); } });
-  document.addEventListener('bb:introdone', function () {                // напоминание о задании дня — раз в день
+  document.addEventListener('bb:ready', function () {                    // напоминание о задании дня — раз в день
     var log = load(), d = today(), seen = '';
     try { seen = localStorage.getItem('bb-mission-shown') || ''; } catch (e) { /* ок */ }
     if (!missionDone(log) && seen !== d) {

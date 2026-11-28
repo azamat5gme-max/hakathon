@@ -104,7 +104,7 @@ async function addReport(body) {
     id, user: true, category: body.category,
     status: ["bad", "mid", "good"].includes(body.status) ? body.status : "bad",
     problems: keysOf(body.problems, DATA.PROBLEMS), affects: keysOf(body.affects, DATA.GROUPS),
-    latlng: [Number(lat.toFixed(6)), Number(lng.toFixed(6))], title, address: "",
+    latlng: [Number(lat.toFixed(6)), Number(lng.toFixed(6))], title, address: str(body.address, 160),
     text: str(body.text, 600), photo, author: str(body.author, 40),
     checked: new Date().toISOString().slice(0, 10), comments: [],
     review: "pending", confirms: [], uid: UID_RX.test(body.uid || "") ? body.uid : "", // сначала — на проверке

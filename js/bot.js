@@ -68,7 +68,7 @@
   async function send(text) {
     text = (text || '').trim();
     if (!text || busy) return;
-    busy = true; form.querySelector('button').disabled = true;
+    busy = true; form.querySelector('button[type="submit"]').disabled = true;
     say('user', text); input.value = '';
     history.push({ role: 'user', content: text });
 
@@ -100,7 +100,7 @@
     dots.remove();
     say('bot', answer.text, answer.places);
     history.push({ role: 'assistant', content: answer.text });
-    busy = false; form.querySelector('button').disabled = false;
+    busy = false; form.querySelector('button[type="submit"]').disabled = false;
   }
 
   /* Какие места упомянул ИИ (на любом из языков) — чтобы показать кнопки «на карту» */
@@ -273,7 +273,6 @@
   fab.addEventListener('click', open);
   $('botClose').addEventListener('click', close);
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
-  document.addEventListener('bb:introstart', close);
   document.addEventListener('bb:lang', function () {
     setStatus(); renderQuick();
     if (greeted && !history.length) { msgs.innerHTML = ''; welcome(); }   // приветствие — на новом языке

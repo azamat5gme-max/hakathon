@@ -1,0 +1,35 @@
+/* ================= ПЕРВЫЙ ЭКРАН: выбор языка ================= */
+.lang {
+  position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; overflow-y: auto;
+  background: var(--bg); color: var(--text); font-family: var(--font);
+  transition: opacity .35s ease, transform .35s ease;
+}
+html.lang-known .lang, .lang.is-hidden { display: none; }
+.lang.is-out { opacity: 0; transform: scale(1.02); pointer-events: none; }
+.lang__box { width: min(440px, 100%); }
+.lang__logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; animation: fadeUp .4s var(--smooth) both; }
+.lang__name { font-size: calc(20px * var(--fs, 1)); font-weight: 700; letter-spacing: -.01em; }
+.lang__lead {
+  display: grid; gap: 2px; margin: 0 0 28px; padding-left: 12px; border-left: 3px solid var(--accent);
+  font-size: calc(14px * var(--fs, 1)); color: var(--text-2); animation: fadeUp .4s .05s var(--smooth) both;
+}
+.lang__title { margin: 0 0 18px; min-height: 1.3em; font-size: calc(26px * var(--fs, 1)); font-weight: 700; letter-spacing: -.02em; }
+.lang__title.is-swap { animation: fadeUp .35s var(--smooth); }
+.lang__btns { display: grid; gap: 8px; }
+.lang__btn {
+  display: flex; align-items: center; gap: 14px; width: 100%; padding: 12px 14px; cursor: pointer; text-align: left;
+  border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: inherit; font: inherit;
+  animation: fadeUp .4s both; animation-delay: calc(var(--i, 0) * 60ms + .15s);
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.lang__btn:hover, .lang__btn:focus-visible { border-color: var(--accent); background: var(--accent-soft); outline: none; }
+.lang__btn:focus-visible { box-shadow: 0 0 0 3px var(--accent-line); }
+.lang__code {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: 10px;
+  font-size: calc(13px * var(--fs, 1)); font-weight: 700; background: var(--surface-2); color: var(--text-2);
+}
+.lang__btn .lang__name { display: block; font-size: calc(15px * var(--fs, 1)); font-weight: 600; }
+.lang__sub { display: block; font-size: calc(12.5px * var(--fs, 1)); color: var(--muted); }
+.lang__btn.is-current { border-color: var(--accent-line); }
+.lang__btn.is-current .lang__code { background: var(--accent); color: #fff; }
+.lang__btn.is-picked { border-color: var(--accent); background: var(--accent-soft); }

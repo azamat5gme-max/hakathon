@@ -58,7 +58,8 @@
       '<div class="spanel__groups">' + Object.keys(G).map(function (g, i) {
         return '<div class="sgroup" style="--i:' + i + ';--w:' + Math.round(s.groups[g] / maxG * 100) + '%">' +
           '<span class="srow__label">' + icon(G[g].icon) + esc(T(G[g].label)) + '</span><span class="srow__bar"><i></i></span><b>' + s.groups[g] + '</b></div>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' +
+      (BB.cityHTML ? BB.cityHTML() : '');                                  // «исправить в первую очередь» и выгрузка данных (civic.js)
     box.querySelectorAll('.spanel__nums b').forEach(function (b, i) { countUp(b, +b.getAttribute('data-to'), 250 + i * 120); });
   }
 
@@ -79,10 +80,10 @@
   }
   function close() { if (box) box.classList.remove('is-open'); }
   BB.openStats = open;
+  BB.closeStats = close;
 
   document.getElementById('statsBtn').addEventListener('click', open);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-  document.addEventListener('bb:introstart', close);
   document.addEventListener('bb:lang', function () { if (box && box.classList.contains('is-open')) render(); });
   document.addEventListener('bb:places', function () { if (box && box.classList.contains('is-open')) render(); });
 })();

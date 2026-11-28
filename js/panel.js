@@ -1,6 +1,7 @@
-/* ================= КАРТОЧКА МЕСТА + ОТЗЫВЫ ЖИТЕЛЕЙ ================= */
+/* ================= КАРТОЧКА МЕСТА + ОТЗЫВЫ ЖИТЕЛЕЙ =================
+   Кнопки карточки: озвучить, поделиться, маршрут, обращение в мэрию; ниже — удобные места рядом. */
 (function () {
-  var C = window.CATEGORIES, G = window.GROUPS, S = window.STATUS, CT = window.COMMENT_TYPES;
+  var C = window.CATEGORIES, G = window.GROUPS, S = window.STATUS, CT = window.COMMENT_TYPES, P = window.PROBLEMS;
   var BB = window.BB, esc = BB.esc, t = BBI.t, T = BBI.T;
   var panel = document.getElementById('panel'), content = document.getElementById('panelContent');
   var current = null, n = 0;
@@ -17,6 +18,7 @@
     try { return dt.toLocaleDateString(t('dateLocale'), { day: 'numeric', month: 'long' }); }
     catch (e) { return dt.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }); }
   }
+  BB.fmtDate = fmtDate;
   function blk(html) { return '<div class="rv" style="--i:' + (n++) + '">' + html + '</div>'; }
   var CT_ICON = { experience: 'message', change: 'refresh', problem: 'alert-triangle' };
   var ST_ICON = { bad: 'circle-x', mid: 'alert-triangle', good: 'circle-check' };
@@ -26,7 +28,7 @@
   function commentHTML(c, isNew) {
     var type = CT[c.type] ? c.type : 'experience';
     return '<div class="cmt' + (isNew ? ' is-new' : '') + '">' +
-      '<div class="cmt__head"><span class="ava" style="--c:' + colorFor(c.name) + '">' + esc(c.name.charAt(0).toUpperCase()) + '</span>' +
+      '<div class="cmt__head"><span class="ava" style="--c:' + colorFor(c.name) + '" aria-hidden="true">' + esc(c.name.charAt(0).toUpperCase()) + '</span>' +
       '<span class="cmt__name">' + esc(c.name) + '</span><span class="cmt__date">' + esc(fmtDate(c.date)) + '</span></div>' +
       '<span class="cmt__type cmt__type--' + type + '">' + icon(CT_ICON[type]) + esc(T(CT[type])) + '</span>' +
       '<div class="cmt__text">' + esc(c.text) + '</div></div>';
@@ -39,20 +41,84 @@
       return '<label><input type="radio" name="ctype" value="' + k + '"' + (i === 0 ? ' checked' : '') + '><span>' + icon(CT_ICON[k]) + esc(T(CT[k])) + '</span></label>';
     }).join('');
     return '<form class="cform" id="cform">' +
-      '<input id="cName" maxlength="40" placeholder="' + esc(t('yourName')) + '" value="' + esc(savedName) + '" required>' +
-      '<div class="ctypes">' + types + '</div>' +
-      '<textarea id="cText" maxlength="600" placeholder="' + esc(t('reviewPh')) + '" required></textarea>' +
+      '<input id="cName" maxlength="40" autocomplete="name" placeholder="' + esc(t('yourName')) + '" aria-label="' + esc(t('yourName')) + '" value="' + esc(savedName) + '" required>' +
+      '<div class="ctypes" role="radiogroup">' + types + '</div>' +
+      '<div class="mic-wrap"><textarea id="cText" maxlength="600" placeholder="' + esc(t('reviewPh')) + '" aria-label="' + esc(t('reviewPh')) + '" required></textarea>' +
+        (BB.micBtn ? BB.micBtn('cText') : '') + '</div>' +
       '<button type="submit">' + icon('send') + esc(t('sendReview')) + '</button>' +
-      '<div class="cform__note">' + esc(t('demoNote')) + '</div>' +
+      '<div class="cform__note">' + esc(t(BB.cloud ? 'cNoteCloud' : 'demoNote')) + '</div>' +
       '</form>';
+  }
+
+  /* ---------- Кнопки карточки ---------- */
+  function routeUrl(ll) {
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + ll[0].toFixed(6) + ',' + ll[1].toFixed(6) + '&travelmode=walking';
+  }
+  function actionsHTML(loc, ll, hasIssues) {
+    var a = '';
+    if (BB.canSpeak) a += '<button type="button" class="pact" data-act="listen" aria-pressed="false">' + icon('volume') + '<span>' + esc(t('listen')) + '</span></button>';
+    a += '<button type="button" class="pact" data-act="share">' + icon('share') + '<span>' + esc(t('share')) + '</span></button>';
+    a += '<a class="pact" href="' + routeUrl(ll) + '" target="_blank" rel="noopener">' + icon('walk') + '<span>' + esc(t('routeBtn')) + '</span></a>';
+    if (loc.status !== 'good' || hasIssues) {
+      a += '<button type="button" class="pact pact--main" data-act="appeal">' + icon('file-text') + '<span>' + esc(t('appealBtn')) + '</span></button>';
+    }
+    return '<div class="pacts">' + a + '</div>';
+  }
+  /* Удобные места рядом (до 1,5 км) — если здесь барьер */
+  function nearbyHTML(loc) {
+    if (BB.effStatus(loc) === 'good') return '';
+    var here = BB_latlng(loc);
+    var list = window.LOCATIONS.filter(function (l) { return l !== loc && BB.effStatus(l) === 'good'; })
+      .map(function (l) { return { l: l, d: BB.distance(here, BB_latlng(l)) }; })
+      .filter(function (x) { return x.d <= 1500; })
+      .sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+    if (!list.length) return '';
+    return blk('<div class="ptitle">' + esc(t('nearbyTitle')) + '</div><div class="nearby">' + list.map(function (x) {
+      return '<button type="button" class="nearby__item" data-go="' + esc(x.l.id) + '">' +
+        '<span class="nearby__icon">' + icon(C[x.l.category].icon) + '</span>' +
+        '<span class="nearby__name">' + esc(T(x.l.title)) + '</span><span class="nearby__dist">' + esc(BB.fmtDist(x.d)) + '</span>' +
+        icon('chevron-right') + '</button>';
+    }).join('') + '</div>');
+  }
+
+  /* Текст для озвучки — на заданном языке (если нет кыргызского голоса, читаем по-русски) */
+  function speechText(loc, l) {
+    var TL = function (v) { return BBI.TL(v, l); }, tl = function (k) { return BBI.tl(k, l); };
+    var st = BB.effStatus(loc), parts = [TL(loc.title), TL(S[st].label)];
+    var addr = TL(loc.address) || (BB.geoCached && BB.geoCached(BB_latlng(loc)));
+    if (addr) parts.push(addr);
+    var issues = loc.user
+      ? BB.problems(loc).map(function (p) { return P[p] ? TL(P[p].label) : p; }).concat(loc.status !== 'good' && loc.text ? [loc.text] : [])
+      : (TL(loc.issues) || []);
+    var good = loc.user ? (loc.status === 'good' && loc.text ? [loc.text] : []) : (TL(loc.good) || []);
+    if (issues.length) parts.push(tl('wrong') + ': ' + issues.join('; '));
+    if (good.length) parts.push(tl('goodTitle') + ': ' + good.join('; '));
+    if (loc.affects.length) parts.push(tl('barrierFor') + ': ' + loc.affects.map(function (g) { return TL(G[g].label); }).join(', '));
+    if (loc.tip) parts.push(tl('tip') + ': ' + TL(loc.tip));
+    return parts.join('. ');
+  }
+  function setListen(on) {
+    var b = content.querySelector('[data-act="listen"]'); if (!b) return;
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    b.innerHTML = icon(on ? 'player-stop' : 'volume') + '<span>' + esc(t(on ? 'listenStop' : 'listen')) + '</span>';
+  }
+  function share(loc) {
+    var url = BB.placeUrl(loc), title = T(loc.title);
+    if (navigator.share) {
+      navigator.share({ title: title + ' — Infranalysis', text: title + ' — ' + T(S[loc.status].label), url: url }).catch(function () { /* закрыли */ });
+      return;
+    }
+    BB.copy(url).then(function () { BB.toast(t('linkCopied')); }, function () { window.prompt(t('share'), url); });
   }
 
   BB.renderPanel = function (loc) {
     var sameCard = current === loc;
     var draft = sameCard && document.getElementById('cText') ? document.getElementById('cText').value : '';
+    if (!sameCard && BB.stopSpeak) BB.stopSpeak();
     current = loc; n = 0;
     var st = loc.status, color = S[st].color, ll = BB_latlng(loc), comments = BB.comments(loc);
     var lat = ll[0].toFixed(6), lng = ll[1].toFixed(6), title = T(loc.title), issues = BB.issues(loc), good = BB.good(loc);
+    var addr = T(loc.address), cached = !addr && BB.geoCached ? BB.geoCached(ll) : '';
     var photo = loc.photo
       ? '<img src="' + esc(loc.photo) + '" alt="' + esc(title) + '">'
       : '<div class="ph__placeholder" style="--c:' + color + '"><div><div class="ph__big">' + icon(C[loc.category].icon) + '</div>' +
@@ -65,9 +131,10 @@
       '<div class="ph" style="--c:' + color + '">' + photo +
         '<span class="ph__status" style="--c:' + color + '">' + icon(ST_ICON[st]) + esc(T(S[st].label)) + '</span></div>' +
       '<div class="pbody">' +
-        blk('<h2>' + esc(title) + '</h2><div class="addr">' + (T(loc.address) ? '<span>' + icon('map-pin') + esc(T(loc.address)) + '</span>' : '') +
+        blk('<h2 id="placeTitle">' + esc(title) + '</h2><div class="addr"><span>' + icon('map-pin') +
+          '<span class="addr__text" id="placeAddr">' + esc(addr || cached || (lat + ', ' + lng)) + '</span></span>' +
           '<a href="https://www.openstreetmap.org/?mlat=' + lat + '&mlon=' + lng + '#map=18/' + lat + '/' + lng + '" target="_blank" rel="noopener">' +
-          esc(t('openMaps')) + icon('external-link') + '</a></div>') +
+          esc(t('openMaps')) + icon('external-link') + '</a></div>' + actionsHTML(loc, ll, issues.length > 0)) +
         blk('<div class="tags">' + (loc.user ? '<span class="tag tag--user">' + icon('user') + esc(t('userBadge')) + '</span>' : '') +
           '<span class="tag">' + icon(C[loc.category].icon) + esc(T(C[loc.category].label)) + '</span>' +
           '<span class="tag">' + icon('calendar') + esc(t('checked', { d: fmtDate(loc.checked) })) + '</span>' +
@@ -78,23 +145,48 @@
         (good.length ? blk('<div class="ptitle">' + esc(t('goodTitle')) + '</div><ul class="issues issues--ok">' + good.map(liOk).join('') + '</ul>') : '') +
         blk('<div class="ptitle">' + esc(t('barrierFor')) + '</div><div class="affects">' + affects + '</div>') +
         (loc.tip ? blk('<div class="ptitle">' + esc(t('tip')) + '</div><div class="tip">' + icon('bulb') + '<span>' + esc(T(loc.tip)) + '</span></div>') : '') +
+        nearbyHTML(loc) +
         blk('<div class="ptitle">' + esc(t('reviews')) + ' · <span id="cmtCount">' + comments.length + '</span></div>' +
           '<div class="cmts" id="cmtList">' + (comments.length
             ? comments.map(function (c) { return commentHTML(c); }).join('')
             : '<div class="cmt-empty">' + esc(t('noReviews')) + '</div>') + '</div>' + formHTML()) +
       '</div>';
 
+    panel.setAttribute('aria-labelledby', 'placeTitle');
     if (draft) document.getElementById('cText').value = draft;
     if (!sameCard) content.scrollTop = 0;
     panel.classList.add('is-open');
     panel.setAttribute('aria-hidden', 'false');
+
+    if (!addr && !cached && BB.geocode) {                                   // у метки жителя нет адреса — узнаём по карте
+      BB.geocode(ll).then(function (a) {
+        var el = document.getElementById('placeAddr');
+        if (a && el && current === loc) el.textContent = a;
+      });
+    }
   };
 
   BB.hidePanel = function () {
+    if (BB.stopSpeak) BB.stopSpeak();
     current = null;
     panel.classList.remove('is-open');
     panel.setAttribute('aria-hidden', 'true');
   };
+
+  /* Нажатия на кнопки карточки */
+  content.addEventListener('click', function (e) {
+    if (!current) return;
+    var go = e.target.closest('[data-go]');
+    if (go) { BB.openPlace(go.getAttribute('data-go')); return; }
+    var b = e.target.closest('[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act'), loc = current;
+    if (act === 'listen') {
+      if (b.getAttribute('aria-pressed') === 'true') { BB.stopSpeak(); setListen(false); return; }
+      setListen(true);
+      BB.speak(function (l) { return speechText(loc, l); }, function () { if (current === loc) setListen(false); });
+    } else if (act === 'share') share(loc);
+    else if (act === 'appeal' && BB.appeal) BB.appeal(loc);
+  });
 
   content.addEventListener('submit', function (e) {
     if (e.target.id !== 'cform' || !current) return;
@@ -113,7 +205,7 @@
     list.insertAdjacentHTML('beforeend', commentHTML(c, true));
     document.getElementById('cmtCount').textContent = BB.comments(current).length;
     textEl.value = '';
-    list.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    list.lastElementChild.scrollIntoView({ behavior: BB.reduceMotion && BB.reduceMotion() ? 'auto' : 'smooth', block: 'center' });
     BB.toast(t('thanksToast'));
     document.dispatchEvent(new CustomEvent('bb:action', { detail: { type: 'comment', id: current.id } }));
   });
@@ -127,10 +219,13 @@
     list.innerHTML = cs.length ? cs.map(function (c) { return commentHTML(c); }).join('') : '<div class="cmt-empty">' + esc(t('noReviews')) + '</div>';
     document.getElementById('cmtCount').textContent = cs.length;
   });
+  document.addEventListener('bb:lang', function () { if (BB.stopSpeak) BB.stopSpeak(); });
 
   document.getElementById('panelClose').addEventListener('click', function () { BB.closePlace(); });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && current && document.body.classList.contains('app-ready')) BB.closePlace();
+    if (e.key !== 'Escape' || !current || !document.body.classList.contains('app-ready')) return;
+    if (document.querySelector('.spanel.is-open')) return;                 // сначала закрывается открытое окно
+    BB.closePlace();
   });
   BB.map.on('click', function () { if (current) BB.closePlace(); });
 })();
