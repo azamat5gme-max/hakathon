@@ -52,6 +52,7 @@
   function whoIn(loc, l) { return (loc.affects || []).map(function (g) { return BBI.TL(G[g].label, l); }).join(', '); }
   function addrIn(loc, l) { return BBI.TL(loc.address, l) || BB.geoCached(BB_latlng(loc), l) || BB.geoCached(BB_latlng(loc)); }
   function ll6(loc) { var ll = BB_latlng(loc); return (+ll[0]).toFixed(6) + ', ' + (+ll[1]).toFixed(6); }
+  function noiseOf(loc) { return BB.noiseLevel ? BB.noiseLevel(loc) : null; }       // замеры шумомера (noise.js)
 
   /* Насколько срочно исправлять: тяжесть × сколько групп людей затронуто + подтверждения, отзывы, фото */
   BB.priority = function (loc) {
@@ -179,7 +180,7 @@
       return [loc.id, BBI.TL(loc.title, l), addrIn(loc, l), (+ll[0]).toFixed(6), (+ll[1]).toFixed(6),
         BBI.TL(C[loc.category].label, l), BBI.TL(S[loc.status].label, l), issuesIn(loc, l).join('; '), whoIn(loc, l),
         (loc.confirms || []).length, BB.comments(loc).length, BBI.tl(loc.user ? 'srcUser' : 'srcVol', l), loc.checked || '',
-        BBI.tl(loc.photo ? 'yes' : 'no', l), BB.placeUrl(loc)];
+        BBI.tl(loc.photo ? 'yes' : 'no', l), BB.placeUrl(loc), noiseOf(loc) ? noiseOf(loc).db : ''];
     });
     return '﻿' + [BBI.tl('csvHead', l)].concat(rows).map(function (r) { return r.map(q).join(sep); }).join('\r\n');
   }
@@ -196,7 +197,9 @@
             address: addrIn(loc, 'ru'), category: loc.category, status: loc.status, priority: Math.round(BB.priority(loc) * 10) / 10,
             problems: BB.problems(loc), problems_ru: issuesIn(loc, 'ru'), affects: loc.affects || [],
             confirmations: (loc.confirms || []).length, reviews: BB.comments(loc).length,
-            source: loc.user ? 'resident' : 'volunteer', checked: loc.checked || '', has_photo: !!loc.photo, url: BB.placeUrl(loc)
+            source: loc.user ? 'resident' : 'volunteer', checked: loc.checked || '', has_photo: !!loc.photo, url: BB.placeUrl(loc),
+            noise_db: noiseOf(loc) ? noiseOf(loc).db : null, noise_measurements: noiseOf(loc) ? noiseOf(loc).n : 0,
+            sudden_noises: noiseOf(loc) ? noiseOf(loc).sudden : false
           }
         };
       })
