@@ -32,8 +32,12 @@
   /* ---------- Отзывы: примеры из data.js + новые (в браузере или в облаке) ---------- */
   var KEY = 'bb-comments-v1', saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
-  BB.comments = function (loc) {
+  /* Все записи о месте: отзывы и замеры шума (тип 'noise', см. noise.js) */
+  BB.allComments = function (loc) {
     return (loc.comments || []).concat(saved[loc.id] || [], (BB.cloud && BB.cloud.comments[loc.id]) || []);
+  };
+  BB.comments = function (loc) {                                       // только отзывы — без замеров шума
+    return BB.allComments(loc).filter(function (c) { return c.type !== 'noise'; });
   };
   BB.addComment = function (loc, c) {
     if (BB.cloud) {                                                    // облако Firebase: отзыв увидят все
@@ -44,15 +48,33 @@
     }
     updateStats(false);
   };
-  document.addEventListener('bb:comments', function () { updateStats(false); });
+  /* Пришли новые отзывы или замеры шума — обновляем список (и цвета меток для «чувствительных к шуму») */
+  function onNoiseData() {
+    updateStats(false);
+    if (!document.body.classList.contains('app-ready')) return;
+    if (state.group === 'sensory') applyFilters(true); else renderList();
+  }
+  document.addEventListener('bb:comments', onNoiseData);
+  document.addEventListener('bb:noise', onNoiseData);
 
   /* Статус точки с учётом выбранной группы людей:
-     если барьер не мешает выбранной группе — для неё место «доступно» */
+     если барьер не мешает выбранной группе — для неё место «доступно».
+     Для чувствительных к шуму и свету важнее всего замеры шумомера и проблемы «громко / ярко / людно». */
+  var SENSORY = ['loud', 'brightLight', 'crowded'];
   BB.effStatus = function (loc, group) {
     var g = group === undefined ? state.group : group;
     if (!g) return loc.status;
+    if (g === 'sensory') {
+      var nz = BB.noiseLevel ? BB.noiseLevel(loc) : null;
+      var probs = BB.problems(loc).filter(function (p) { return SENSORY.indexOf(p) >= 0 && p !== (nz ? 'loud' : ''); });
+      var st = nz ? nz.status : 'good';                                    // замер шумомера — главный источник
+      if (probs.length) st = worse(st, loc.status === 'good' ? 'mid' : loc.status);   // ярко / людно (и «громко», если не меряли)
+      else if (!nz && loc.affects.indexOf('sensory') >= 0) st = loc.status;
+      return st;
+    }
     return loc.affects.indexOf(g) >= 0 ? loc.status : 'good';
   };
+  function worse(a, b) { var r = { good: 0, mid: 1, bad: 2 }; return r[a] >= r[b] ? a : b; }
 
   /* ---------- Карта ---------- */
   var map = L.map('map', { zoomControl: false }).setView(CITY.center, CITY.zoom);
@@ -243,6 +265,7 @@
     ul.innerHTML = list.length ? '' : '<li class="plist__empty">' + BB.esc(emptyMsg) + '</li>';
     list.forEach(function (loc, i) {
       var st = BB.effStatus(loc), li = document.createElement('li'), n = BB.issues(loc).length;
+      var nz = BB.noiseLevel ? BB.noiseLevel(loc) : null;
       li.style.animationDelay = (firstList ? 300 + i * 30 : i * 20) + 'ms';
       li.style.setProperty('--c', S[st].color);
       if (loc.id === state.activeId) li.className = 'is-active';
@@ -254,6 +277,7 @@
         '<span class="plist__meta"><span class="dot"></span>' +
         BB.esc(T(S[st].label)) + (n ? ' · ' + t('problemsN', { n: n }) : '') +
         (state.me ? ' · <b>' + BB.esc(BB.fmtDist(distTo(loc))) + '</b>' : '') +
+        (nz ? ' · <span class="plist__noise" style="--c:' + nz.band.color + '">' + icon('volume') + nz.db + ' ' + BB.esc(t('dbUnit')) + '</span>' : '') +
         (loc.user ? ' · ' + icon('user') : '') + '</span></span>';
       li.addEventListener('click', function () { BB.openPlace(loc.id); });
       li.addEventListener('keydown', function (e) {

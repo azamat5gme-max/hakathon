@@ -37,7 +37,9 @@
         seg('motion', 'a11yMotion', 'sparkles', [['on', 'a11yMotionOn'], ['off', 'a11yMotionOff']], s.motion) +
         seg('lang', 'a11yLang', 'language', LANGS.map(function (L) { return [L.code, '', L.name]; }), BBI.lang()) +
         '<p class="a11y-note">' + icon('keyboard') + '<span>' + BB.esc(t('a11yNote')) + '</span></p>' +
-        '<div class="a11y-foot"><button type="button" class="btn-ghost" data-a11y="reset">' + icon('refresh') + BB.esc(t('a11yReset')) + '</button>' +
+        '<div class="a11y-foot">' +
+        (BB.openNoise ? '<button type="button" class="btn-ghost" data-a11y="noise">' + icon('ear') + BB.esc(t('noiseFab')) + '</button>' : '') +
+        '<button type="button" class="btn-ghost" data-a11y="reset">' + icon('refresh') + BB.esc(t('a11yReset')) + '</button>' +
         '<button type="button" class="btn-ghost" data-a11y="about">' + icon('help-circle') + BB.esc(t('a11yAbout')) + '</button></div>';
     },
     onClick: function (e) {
@@ -54,9 +56,11 @@
       }
       var a = e.target.closest('[data-a11y]');
       if (!a) return;
-      if (a.getAttribute('data-a11y') === 'reset') {
+      var what = a.getAttribute('data-a11y');
+      if (what === 'reset') {
         s = { text: 'm', contrast: 'normal', motion: 'on' }; save(); BB.setTheme('auto'); dlg.render();
-      } else { dlg.close(); if (BB.openAbout) BB.openAbout(); }
+      } else if (what === 'noise') { dlg.close(); BB.openNoise(null); }
+      else { dlg.close(); if (BB.openAbout) BB.openAbout(); }
     }
   });
   BB.openA11y = dlg.open;

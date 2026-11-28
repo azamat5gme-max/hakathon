@@ -1,0 +1,96 @@
+/* ================= ПЕРЕВОДЫ: шумомер и люди, чувствительные к шуму и свету ================= */
+Object.assign(window.I18N.ru, {
+  noiseFab: 'Шумомер', noiseTitle: 'Уровень шума', dbUnit: 'дБ', dbSpoken: 'децибел',
+  nzIntro: 'Узнайте, насколько здесь громко. Это поможет людям, чувствительным к шуму, — например, с ПТСР, аутизмом или мигренью.',
+  nzPrivacy: 'Звук не записывается и никуда не отправляется: телефон измеряет только громкость.',
+  nzStart: 'Начать измерение', nzStop: 'Остановить', nzAgain: 'Измерить ещё раз', nzListening: 'Слушаю… осталось {s} с',
+  nzAvg: 'Средний', nzPeak: 'Пик', nzFor: 'Место: {name}',
+  nzB0: 'Очень тихо', nzB1: 'Спокойно', nzB2: 'Громко', nzB3: 'Очень громко',
+  nzD0: 'Как в библиотеке — комфортно для всех.',
+  nzD1: 'Как обычный разговор или тихая улица — комфортно для большинства.',
+  nzD2: 'Как оживлённая дорога. Людям, чувствительным к шуму, может быть тяжело — помогут наушники или беруши.',
+  nzD3: 'Как стройка или проезжающий грузовик. Лучше избегать или защитить уши: долго находиться здесь вредно для слуха.',
+  nzEx0: 'шёпот, библиотека', nzEx1: 'разговор, тихая улица', nzEx2: 'оживлённая дорога, толпа', nzEx3: 'стройка, сирена, грузовик',
+  nzSudden: 'Были резкие громкие звуки', noiseSudden: 'бывают резкие звуки',
+  nzSave: 'Сохранить для этого места', nzSaved: 'Замер сохранён — спасибо!', nzReport: 'Отметить шумное место на карте',
+  nzScale: 'Шкала громкости', nzNote: 'Значение примерное: телефон — не профессиональный шумомер (погрешность 5–10 дБ).',
+  nzCal: 'Поправка', nzCalHint: 'Если есть точный шумомер, подгоните значение под него.',
+  nzDenied: 'Нет доступа к микрофону. Разрешите его в настройках браузера и попробуйте ещё раз.',
+  nzNoSupport: 'Этот браузер не умеет измерять шум. Попробуйте Chrome, Safari или Edge.',
+  noiseNone: 'Шум здесь ещё не измеряли.', noiseN: 'замеров: {n}', noiseMeasureHere: 'Измерить шум здесь',
+  noiseTip: 'Если вы чувствительны к шуму: возьмите наушники или беруши; обычно тише рано утром.',
+  noiseReportText: 'Шумомер: в среднем {db} дБ, пик {peak} дБ.',
+  r_noise: 'Замер шума', b_noise3: 'Чуткое ухо', b_noise3_d: '3 замера шума',
+  botNoiseHead: 'Самые тихие места по замерам:', botNoiseLoud: 'Самые шумные:',
+  botNoiseNone: 'Шум пока нигде не измеряли. Нажмите «Шумомер» на карте или «Измерить шум здесь» в карточке места — и замер увидят все.',
+  botNoiseLine: 'Шум: ~{db} дБ ({label}).',
+  abNoiseTitle: 'Для людей, чувствительных к шуму и свету',
+  abNoise: 'Кнопка «Шумомер» (с ухом) измеряет громкость вокруг в децибелах — звук не записывается. Замер можно сохранить для места, и все увидят, где тихо, а где шумно. Фильтр «Чувствительные к шуму и свету» перекрашивает карту: зелёный — спокойно, красный — громко, ярко или людно.',
+  abStep5: 'Чувствительны к шуму? Кнопка «Шумомер» покажет, насколько громко вокруг, а фильтр «Чувствительные к шуму и свету» — тихие и шумные места.'
+});
+Object.assign(window.I18N.ru.who, { sensory: 'для чувствительных к шуму' });
+window.I18N.ru.quick.push('Где тихо и спокойно?');
+
+Object.assign(window.I18N.ky, {
+  noiseFab: 'Ызы-чуу өлчөгүч', noiseTitle: 'Ызы-чуунун деңгээли', dbUnit: 'дБ', dbSpoken: 'децибел',
+  nzIntro: 'Бул жер канчалык катуу экенин билиңиз. Бул ызы-чууга сезимтал адамдарга жардам берет — мисалы, ПТСР, аутизм же шакый менен жашагандарга.',
+  nzPrivacy: 'Үн жазылбайт жана эч жакка жөнөтүлбөйт: телефон үндүн катуулугун гана өлчөйт.',
+  nzStart: 'Өлчөөнү баштоо', nzStop: 'Токтотуу', nzAgain: 'Кайра өлчөө', nzListening: 'Угуп жатам… {s} сек калды',
+  nzAvg: 'Орточо', nzPeak: 'Эң катуу', nzFor: 'Жер: {name}',
+  nzB0: 'Абдан тынч', nzB1: 'Тынч', nzB2: 'Катуу', nzB3: 'Өтө катуу',
+  nzD0: 'Китепканадагыдай — баарына ыңгайлуу.',
+  nzD1: 'Кадимки сүйлөшүү же тынч көчө сыяктуу — көпчүлүккө ыңгайлуу.',
+  nzD2: 'Жүрүшү көп жол сыяктуу. Ызы-чууга сезимтал адамдарга оор болушу мүмкүн — кулакчын же кулак тыгындары жардам берет.',
+  nzD3: 'Курулуш же өтүп бараткан жүк ташуучу унаа сыяктуу. Андан алыс болуңуз же кулагыңызды коргоңуз: бул жерде узак болуу угууга зыян.',
+  nzEx0: 'шыбыр, китепкана', nzEx1: 'сүйлөшүү, тынч көчө', nzEx2: 'жүрүшү көп жол, эл', nzEx3: 'курулуш, сирена, жүк ташуучу',
+  nzSudden: 'Кескин катуу үндөр болду', noiseSudden: 'кескин үндөр болот',
+  nzSave: 'Ушул жер үчүн сактоо', nzSaved: 'Өлчөө сакталды — рахмат!', nzReport: 'Ызы-чуулуу жерди картада белгилөө',
+  nzScale: 'Катуулук шкаласы', nzNote: 'Маани болжолдуу: телефон — кесиптик ызы-чуу өлчөгүч эмес (ката 5–10 дБ).',
+  nzCal: 'Түзөтүү', nzCalHint: 'Так ызы-чуу өлчөгүч болсо, маанини ага жараша тууралаңыз.',
+  nzDenied: 'Микрофонго уруксат жок. Браузердин жөндөөлөрүнөн уруксат берип, кайра аракет кылыңыз.',
+  nzNoSupport: 'Бул браузер ызы-чууну өлчөй албайт. Chrome, Safari же Edge колдонуп көрүңүз.',
+  noiseNone: 'Бул жерде ызы-чуу азырынча өлчөнгөн эмес.', noiseN: 'өлчөөлөр: {n}', noiseMeasureHere: 'Бул жерде ызы-чууну өлчөө',
+  noiseTip: 'Ызы-чууга сезимтал болсоңуз: кулакчын же кулак тыгындарын алыңыз; адатта эрте менен тынчыраак.',
+  noiseReportText: 'Ызы-чуу өлчөгүч: орточо {db} дБ, эң катуу {peak} дБ.',
+  r_noise: 'Ызы-чууну өлчөө', b_noise3: 'Сезгич кулак', b_noise3_d: 'Ызы-чууну 3 жолу өлчөө',
+  botNoiseHead: 'Өлчөө боюнча эң тынч жерлер:', botNoiseLoud: 'Эң ызы-чуулуу:',
+  botNoiseNone: 'Ызы-чуу азырынча эч жерде өлчөнгөн эмес. Картадагы «Ызы-чуу өлчөгүч» же жердин карточкасындагы «Бул жерде ызы-чууну өлчөө» баскычын басыңыз — өлчөөнү баары көрөт.',
+  botNoiseLine: 'Ызы-чуу: ~{db} дБ ({label}).',
+  abNoiseTitle: 'Ызы-чууга жана жарыкка сезимтал адамдар үчүн',
+  abNoise: '«Ызы-чуу өлчөгүч» баскычы (кулак сүрөтү) айланадагы катуулукту децибел менен өлчөйт — үн жазылбайт. Өлчөөнү жер үчүн сактаса болот, ошондо баары кайсы жер тынч, кайсы жер ызы-чуулуу экенин көрөт. «Ызы-чууга жана жарыкка сезимталдар» чыпкасы картаны кайра боёйт: жашыл — тынч, кызыл — катуу, өтө жарык же эл көп.',
+  abStep5: 'Ызы-чууга сезимталсызбы? «Ызы-чуу өлчөгүч» айлана канчалык катуу экенин көрсөтөт, ал эми «Ызы-чууга жана жарыкка сезимталдар» чыпкасы — тынч жана ызы-чуулуу жерлерди.'
+});
+Object.assign(window.I18N.ky.who, { sensory: 'ызы-чууга сезимталдар үчүн' });
+window.I18N.ky.quick.push('Кайсы жер тынч?');
+
+Object.assign(window.I18N.en, {
+  noiseFab: 'Noise meter', noiseTitle: 'Noise level', dbUnit: 'dB', dbSpoken: 'decibels',
+  nzIntro: 'Find out how loud it is here. This helps people who are sensitive to noise — for example, with PTSD, autism or migraines.',
+  nzPrivacy: 'Nothing is recorded or sent: your phone only measures how loud it is.',
+  nzStart: 'Start measuring', nzStop: 'Stop', nzAgain: 'Measure again', nzListening: 'Listening… {s} s left',
+  nzAvg: 'Average', nzPeak: 'Peak', nzFor: 'Place: {name}',
+  nzB0: 'Very quiet', nzB1: 'Calm', nzB2: 'Loud', nzB3: 'Very loud',
+  nzD0: 'Like a library — comfortable for everyone.',
+  nzD1: 'Like a normal conversation or a quiet street — fine for most people.',
+  nzD2: 'Like a busy road. Hard for people sensitive to noise — headphones or earplugs help.',
+  nzD3: 'Like a building site or a passing truck. Better avoided, or protect your ears: staying long can harm hearing.',
+  nzEx0: 'whisper, library', nzEx1: 'conversation, quiet street', nzEx2: 'busy road, crowd', nzEx3: 'building site, siren, truck',
+  nzSudden: 'There were sudden loud noises', noiseSudden: 'sudden noises happen',
+  nzSave: 'Save for this place', nzSaved: 'Measurement saved — thank you!', nzReport: 'Mark this noisy place on the map',
+  nzScale: 'Loudness scale', nzNote: 'The value is approximate: a phone is not a professional sound meter (±5–10 dB).',
+  nzCal: 'Calibration', nzCalHint: 'If you have an accurate sound meter, adjust the value to match it.',
+  nzDenied: 'No access to the microphone. Allow it in your browser settings and try again.',
+  nzNoSupport: 'This browser can’t measure noise. Try Chrome, Safari or Edge.',
+  noiseNone: 'Noise hasn’t been measured here yet.', noiseN: 'measurements: {n}', noiseMeasureHere: 'Measure noise here',
+  noiseTip: 'If you’re sensitive to noise: bring headphones or earplugs; it’s usually quieter early in the morning.',
+  noiseReportText: 'Noise meter: average {db} dB, peak {peak} dB.',
+  r_noise: 'Noise measurement', b_noise3: 'Keen ear', b_noise3_d: '3 noise measurements',
+  botNoiseHead: 'Quietest places (measured):', botNoiseLoud: 'Loudest:',
+  botNoiseNone: 'Noise hasn’t been measured anywhere yet. Press “Noise meter” on the map or “Measure noise here” in a place card — everyone will see the result.',
+  botNoiseLine: 'Noise: ~{db} dB ({label}).',
+  abNoiseTitle: 'For people sensitive to noise and light',
+  abNoise: 'The “Noise meter” button (with an ear) measures how loud it is around you in decibels — nothing is recorded. You can save the measurement for a place, so everyone sees where it is quiet and where it is noisy. The “Sensitive to noise & light” filter recolours the map: green is calm, red is loud, bright or crowded.',
+  abStep5: 'Sensitive to noise? The “Noise meter” shows how loud it is around you, and the “Sensitive to noise & light” filter shows quiet and noisy places.'
+});
+Object.assign(window.I18N.en.who, { sensory: 'for people sensitive to noise' });
+window.I18N.en.quick.push('Where is it quiet?');

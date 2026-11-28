@@ -109,6 +109,11 @@ async function addReport(body) {
     checked: new Date().toISOString().slice(0, 10), comments: [],
     review: "pending", confirms: [], uid: UID_RX.test(body.uid || "") ? body.uid : "", // сначала — на проверке
   };
+  const db = (v) => Math.round(Math.max(20, Math.min(130, v)));            // замер шумомера (если метку ставили из него)
+  if (Number.isFinite(body.noise)) {
+    report.noise = db(body.noise);
+    if (Number.isFinite(body.noisePeak)) report.noisePeak = db(body.noisePeak);
+  }
   saving = saving.catch(() => {}).then(async () => {
     const list = await readReports();
     list.push(report);

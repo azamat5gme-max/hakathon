@@ -19,10 +19,11 @@
         '<p class="ab-lead">' + esc(t('abLead')) + '</p>' +
         '<h3 class="ab-h">' + esc(t('abHowTitle')) + '</h3>' +
         '<ol class="ab-steps">' + step(1, 'search', 'abStep1') + step(2, 'map-pin-plus', 'abStep2') +
-          step(3, 'users', 'abStep3') + step(4, 'file-text', 'abStep4') + '</ol>' +
+          step(3, 'users', 'abStep3') + step(4, 'file-text', 'abStep4') + step(5, 'ear', 'abStep5') + '</ol>' +
         (welcome ? '' :
           sec('building-community', 'forCity', 'abCity') +
           sec('accessible', 'abA11yTitle', 'abA11y') +
+          sec('ear', 'abNoiseTitle', 'abNoise') +
           sec('shield-lock', 'abPrivTitle', 'abPriv') +
           sec('database', 'abDataTitle', 'abData') +
           '<p class="ab-code"><a href="' + CODE_URL + '" target="_blank" rel="noopener">' + icon('external-link') + esc(t('abCode')) + '</a></p>') +

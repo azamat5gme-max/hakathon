@@ -81,6 +81,18 @@
     }).join('') + '</div>');
   }
 
+  /* Уровень шума по замерам жителей + кнопка «Измерить шум здесь» (noise.js) */
+  function noiseHTML(loc) {
+    if (!BB.noiseLevel) return '';
+    var nz = BB.noiseLevel(loc);
+    return blk('<div class="ptitle">' + esc(t('noiseTitle')) + '</div>' +
+      (nz ? '<div class="nz-sum" style="--c:' + nz.band.color + '">' + icon('volume') + '<b>' + nz.db + ' ' + esc(t('dbUnit')) + '</b>' +
+            '<span>' + esc(t(nz.band.key)) + '</span><small>' + esc(t('noiseN', { n: nz.n })) + (nz.sudden ? ' · ' + esc(t('noiseSudden')) : '') + '</small></div>' +
+            (nz.status !== 'good' ? '<p class="nz-tip">' + icon('bulb') + '<span>' + esc(t('noiseTip')) + '</span></p>' : '')
+          : '<p class="nz-none">' + esc(t('noiseNone')) + '</p>') +
+      (BB.canMeasure ? '<button type="button" class="pact" data-act="noise">' + icon('ear') + '<span>' + esc(t('noiseMeasureHere')) + '</span></button>' : ''));
+  }
+
   /* Текст для озвучки — на заданном языке (если нет кыргызского голоса, читаем по-русски) */
   function speechText(loc, l) {
     var TL = function (v) { return BBI.TL(v, l); }, tl = function (k) { return BBI.tl(k, l); };
@@ -95,6 +107,8 @@
     if (good.length) parts.push(tl('goodTitle') + ': ' + good.join('; '));
     if (loc.affects.length) parts.push(tl('barrierFor') + ': ' + loc.affects.map(function (g) { return TL(G[g].label); }).join(', '));
     if (loc.tip) parts.push(tl('tip') + ': ' + TL(loc.tip));
+    var nz = BB.noiseLevel ? BB.noiseLevel(loc) : null;
+    if (nz) parts.push(tl('noiseTitle') + ': ' + nz.db + ' ' + tl('dbSpoken') + ', ' + tl(nz.band.key));
     return parts.join('. ');
   }
   function setListen(on) {
@@ -144,6 +158,7 @@
         (issues.length ? blk('<div class="ptitle">' + esc(t('wrong')) + '</div><ul class="issues">' + issues.map(li).join('') + '</ul>') : '') +
         (good.length ? blk('<div class="ptitle">' + esc(t('goodTitle')) + '</div><ul class="issues issues--ok">' + good.map(liOk).join('') + '</ul>') : '') +
         blk('<div class="ptitle">' + esc(t('barrierFor')) + '</div><div class="affects">' + affects + '</div>') +
+        noiseHTML(loc) +
         (loc.tip ? blk('<div class="ptitle">' + esc(t('tip')) + '</div><div class="tip">' + icon('bulb') + '<span>' + esc(T(loc.tip)) + '</span></div>') : '') +
         nearbyHTML(loc) +
         blk('<div class="ptitle">' + esc(t('reviews')) + ' · <span id="cmtCount">' + comments.length + '</span></div>' +
@@ -153,6 +168,7 @@
       '</div>';
 
     panel.setAttribute('aria-labelledby', 'placeTitle');
+    shownNoise = noiseCount(loc);
     if (draft) document.getElementById('cText').value = draft;
     if (!sameCard) content.scrollTop = 0;
     panel.classList.add('is-open');
@@ -186,6 +202,7 @@
       BB.speak(function (l) { return speechText(loc, l); }, function () { if (current === loc) setListen(false); });
     } else if (act === 'share') share(loc);
     else if (act === 'appeal' && BB.appeal) BB.appeal(loc);
+    else if (act === 'noise' && BB.openNoise) BB.openNoise(loc);
   });
 
   content.addEventListener('submit', function (e) {
@@ -210,10 +227,15 @@
     document.dispatchEvent(new CustomEvent('bb:action', { detail: { type: 'comment', id: current.id } }));
   });
 
-  /* Новые отзывы из облака (с других устройств) — обновляем открытую карточку */
+  /* Новые отзывы и замеры шума (с других устройств или только что сохранённые) — обновляем открытую карточку */
+  var noiseCount = function (loc) { return BB.noiseSamples ? BB.noiseSamples(loc).length : 0; }, shownNoise = -1;
+  document.addEventListener('bb:noise', function (e) {
+    if (current && e.detail && e.detail.id === current.id) BB.renderPanel(current);
+  });
   document.addEventListener('bb:comments', function () {
     var list = document.getElementById('cmtList');
     if (!current || !list) return;
+    if (noiseCount(current) !== shownNoise) { BB.renderPanel(current); return; }
     var cs = BB.comments(current);
     if (list.querySelectorAll('.cmt').length === cs.length) return;
     list.innerHTML = cs.length ? cs.map(function (c) { return commentHTML(c); }).join('') : '<div class="cmt-empty">' + esc(t('noReviews')) + '</div>';

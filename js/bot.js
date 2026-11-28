@@ -121,6 +121,7 @@
     if (/(инвалид|колясочн|на коляске|на кресле|не хожу|майып|арабача|wheelchair|disabled|can'?t walk|♿)/.test(s)) return 'wheelchair';
     if (/(детск|ребен|малыш|младен|мама|мамы|маме|мамоч|коляск|бала араба|балдар араба|наристе|(^|\s)апа|(^|\s)эне|stroller|pram|baby|child|kids?\b|mom|mother|parent|👶)/.test(s)) return 'stroller';
     if (/(пожил|бабуш|дедуш|пенсион|старик|старушк|трость|ходунк|тяжело ходить|улгайган|карыя|(^|\s)кары|чоң эне|чоң ата|таяк|elderly|senior|old (man|woman|people|person)|grand(ma|pa|mother|father)|cane|walker|🧓)/.test(s)) return 'elderly';
+    if (/(шум|громк|тишин|(^|\s)тих|аутизм|аутист|птср|контуз|сенсор|ызы|катуу үн|тынч|noise|noisy|loud|quiet|autis|ptsd|sensory)/.test(s)) return 'sensory';
     return null;
   }
   function detectCat(s) {
@@ -175,6 +176,8 @@
     if (st !== 'good' && issues.length) lines.push(t('wrongLine', { list: issues.map(lc).join('; ') }));
     if (st === 'good' && good.length) lines.push(t('goodLine', { list: good.map(lc).join(', ') }));
     if (loc.tip) lines.push(T(loc.tip));
+    var nz = BB.noiseLevel ? BB.noiseLevel(loc) : null;
+    if (nz) lines.push(t('botNoiseLine', { db: nz.db, label: lc(t(nz.band.key)) }));
     if (st !== 'good') {
       var alt = nearestGood(loc, group);
       if (alt) { lines.push(t('altLine', { title: T(alt.loc.title), d: alt.d })); ids.push(alt.loc.id); }
@@ -213,6 +216,19 @@
     pool.slice(0, 4).forEach(function (l) { lines.push('• **' + T(l.title) + '** — ' + lc(BB.issues(l)[0] || '')); ids.push(l.id); });
     var alt = nearestGood(pool[0], group);
     if (alt) { lines.push('', t('instead', { a: T(pool[0].title), b: T(alt.loc.title), d: alt.d })); ids.push(alt.loc.id); }
+    return { text: lines.join('\n'), places: ids };
+  }
+
+  /* Где тихо / где шумно — по замерам шумомера */
+  function noiseAnswer() {
+    var list = LOC.map(function (l) { return { l: l, nz: BB.noiseLevel ? BB.noiseLevel(l) : null }; })
+      .filter(function (x) { return x.nz; }).sort(function (a, b) { return a.nz.db - b.nz.db; });
+    if (!list.length) return { text: t('botNoiseNone') };
+    var line = function (x) { return '• **' + T(x.l.title) + '** — ' + x.nz.db + ' ' + t('dbUnit') + ' (' + lc(t(x.nz.band.key)) + ')'; };
+    var quiet = list.slice(0, 3), ids = quiet.map(function (x) { return x.l.id; });
+    var lines = [t('botNoiseHead')].concat(quiet.map(line));
+    var loud = list.slice().reverse().filter(function (x) { return x.nz.status !== 'good' && ids.indexOf(x.l.id) < 0; }).slice(0, 3);
+    if (loud.length) { lines.push('', t('botNoiseLoud')); loud.forEach(function (x) { lines.push(line(x)); ids.push(x.l.id); }); }
     return { text: lines.join('\n'), places: ids };
   }
 
@@ -262,6 +278,7 @@
     if (/(что (это|за сайт)|о проекте|зачем|кто вы|кто ты|бул эмне|долбоор|кимсиң|what is this|about (the )?project|who are you)/.test(s)) return { text: t('about') };
     if (/(спасибо|благодар|рахмат|ыракмат|thank)/.test(s)) return { text: t('thanks') };
 
+    if (/(шум|громк|тишин|(^|\s)тих|ызы|катуу үн|тынч|noise|noisy|loud|quiet)/.test(s) && !matchPlace(s, cat)) return noiseAnswer();
     var place = matchPlace(s, cat);
     if (place) return describe(place, group);
     if (/(обойти|избега|проблем|опасн|плох|барьер|нельзя|недоступн|трудн|худш|айланып|көйгөй|кыйын|жаман|avoid|problem|bad|danger|barrier|inaccessible|difficult|worst)/.test(s)) return listBad(group, cat);

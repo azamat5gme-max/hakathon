@@ -250,6 +250,10 @@
       .catch(function () { BB.toast(t('confirmFail')); refreshGhost(id); });
   });
 
+  /* Шумомер → «Отметить шумное место»: форма сразу с «Громко», «Чувствительные к шуму» и цифрами замера */
+  var noisePreset = null;
+  BB.reportNoise = function (res) { noisePreset = res || null; startPlacing(); };
+
   /* ---------- Режим «поставить метку» ---------- */
   function startPlacing() {
     if (placing) return;
@@ -267,7 +271,7 @@
   }
   function stopPlacing() {
     var wasOpen = !!draft;
-    placing = false; draft = null;
+    placing = false; draft = null; noisePreset = null;
     document.body.classList.remove('placing');
     if (banner) { banner.remove(); banner = null; }
     if (temp) { map.removeLayer(temp); temp = null; }
@@ -327,19 +331,21 @@
   }
   function sec(i, key, html) { return '<div class="rsec rv" style="--i:' + i + '"><div class="ptitle">' + esc(t(key)) + '</div>' + html + '</div>'; }
   function openForm() {
-    draft = { latlng: null, photo: '' };
+    var np = noisePreset; noisePreset = null;
+    draft = { latlng: null, photo: '', noise: np ? np.db : undefined, noisePeak: np ? np.peak : undefined };
     var sev = { bad: { icon: 'circle-x', label: t('sevBad') }, mid: { icon: 'alert-triangle', label: t('sevMid') }, good: { icon: 'circle-check', label: t('sevGood') } };
     var name = '';
     try { name = localStorage.getItem('bb-name') || ''; } catch (e) { /* ок */ }
     content.innerHTML = '<form class="rform" id="rform">' +
       '<div class="rform__head rv" style="--i:0"><h2>' + esc(t('formTitle')) + '</h2><p>' + esc(t('dragHint')) + '</p>' +
         '<p class="rform__addr">' + icon('map-pin') + '<span id="rAddr" aria-live="polite"></span></p></div>' +
-      sec(1, 'sevQ', '<div class="rchips">' + chips('sev', sev, 'radio', ['bad']) + '</div>') +
+      sec(1, 'sevQ', '<div class="rchips">' + chips('sev', sev, 'radio', [np ? (np.db >= 80 ? 'bad' : 'mid') : 'bad']) + '</div>') +
       sec(2, 'typeQ', '<div class="rchips">' + chips('cat', C, 'radio') + '</div>') +
-      sec(3, 'problemsQ', '<div class="rchips">' + chips('prob', P, 'checkbox') + '</div>') +
-      sec(4, 'whoQ', '<div class="rchips">' + chips('who', G, 'checkbox') + '</div>') +
+      sec(3, 'problemsQ', '<div class="rchips">' + chips('prob', P, 'checkbox', np ? ['loud'] : null) + '</div>') +
+      sec(4, 'whoQ', '<div class="rchips">' + chips('who', G, 'checkbox', np ? ['sensory'] : null) + '</div>') +
       sec(5, 'titleQ', '<input id="rTitle" maxlength="80" placeholder="' + esc(t('titlePh')) + '">' +
-        '<div class="mic-wrap"><textarea id="rText" maxlength="600" placeholder="' + esc(t('textPh')) + '" aria-label="' + esc(t('textPh')) + '"></textarea>' +
+        '<div class="mic-wrap"><textarea id="rText" maxlength="600" placeholder="' + esc(t('textPh')) + '" aria-label="' + esc(t('textPh')) + '">' +
+        (np ? esc(t('noiseReportText', { db: np.db, peak: np.peak })) : '') + '</textarea>' +
         (BB.micBtn ? BB.micBtn('rText') : '') + '</div>') +
       '<div class="rv" style="--i:6"><label class="rphoto"><input type="file" id="rPhoto" accept="image/*">' +
         '<span>' + icon('camera') + '<span id="rPhotoLbl">' + esc(t('photoBtn')) + '</span></span></label><div class="rphoto__preview" id="rPreview"></div></div>' +
@@ -392,12 +398,16 @@
     var cat = one('cat');
     if (!cat) { BB.toast(t('needType')); return; }
     if (!draft.latlng) return;
-    var status = one('sev') || 'bad', affects = all('who'), author = $('rName').value.trim();
-    if (!affects.length && status !== 'good') affects = Object.keys(G);    // не выбрали — значит, мешает всем
+    var status = one('sev') || 'bad', affects = all('who'), author = $('rName').value.trim(), probs = all('prob');
+    var sensory = probs.some(function (p) { return ['loud', 'brightLight', 'crowded'].indexOf(p) >= 0; });
+    if (!affects.length && status !== 'good') {                          // не выбрали — значит, мешает всем (шум — только если он отмечен)
+      affects = Object.keys(G).filter(function (g) { return g !== 'sensory' || sensory; });
+    }
     try { if (author) localStorage.setItem('bb-name', author); } catch (err) { /* ок */ }
     submitReport({
       id: 'u-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), user: true,
-      category: cat, status: status, problems: all('prob'), affects: affects, latlng: draft.latlng,
+      category: cat, status: status, problems: probs, affects: affects, latlng: draft.latlng,
+      noise: draft.noise, noisePeak: draft.noisePeak,
       title: $('rTitle').value.trim() || defaultTitle(cat), address: draft.address || '', text: $('rText').value.trim(),
       photo: draft.photo || '', author: author, checked: new Date().toISOString().slice(0, 10), comments: [],
       review: 'pending', confirms: [], uid: BB.uid

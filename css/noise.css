@@ -1,0 +1,103 @@
+/* ================= ШУМОМЕР и уровень шума у мест ================= */
+
+/* Кнопка «Шумомер» на карте (над кнопкой ИИ-помощника) */
+.noise-fab {
+  position: absolute; right: 16px; bottom: 70px; z-index: 1200; display: inline-flex; align-items: center; gap: 8px;
+  height: 44px; padding: 0 16px 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--text); font-weight: 600; font-size: calc(14px * var(--fs, 1)); cursor: pointer; box-shadow: var(--shadow); opacity: 0;
+  transition: right .35s var(--smooth), background .15s;
+}
+.noise-fab .ic { width: 20px; height: 20px; color: var(--accent); }
+.noise-fab:hover { background: var(--surface-2); }
+body.app-ready .noise-fab { animation: fadeUp .4s .55s var(--smooth) forwards; }
+body.panel-open .noise-fab { right: calc(var(--panel) + 16px); }
+body.bot-open .noise-fab, body.placing .noise-fab { visibility: hidden; }
+
+/* ---------- Окно шумомера ---------- */
+.nz-dlg .spanel__box { width: min(520px, 100%); }
+.nz-place { display: flex; align-items: center; gap: 6px; margin: -8px 0 12px; font-size: calc(13px * var(--fs, 1)); font-weight: 600; color: var(--text-2); }
+.nz-place .ic { width: 16px; height: 16px; color: var(--accent); }
+.nz-intro { margin: 0 0 10px; font-size: calc(14px * var(--fs, 1)); line-height: 1.55; color: var(--text-2); }
+.nz-priv {
+  display: flex; gap: 8px; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--radius-sm);
+  background: var(--good-soft); border: 1px solid var(--good-line); color: var(--on-good); font-size: calc(13px * var(--fs, 1)); line-height: 1.5;
+}
+.nz-priv .ic { flex: none; color: var(--good); }
+.nz-dlg .nz-go { width: 100%; min-height: 46px; font-size: calc(15px * var(--fs, 1)); }
+.nz-dlg .btn-ghost.nz-go { justify-content: center; }
+
+.nz-big { display: flex; align-items: baseline; justify-content: center; gap: 6px; margin: 4px 0 0; color: var(--c); }
+.nz-big b { font-size: calc(64px * var(--fs, 1)); line-height: 1.05; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.nz-big span { font-size: calc(20px * var(--fs, 1)); font-weight: 600; }
+.nz-band { min-height: 1.4em; margin-bottom: 14px; text-align: center; font-size: calc(17px * var(--fs, 1)); font-weight: 700; color: var(--text); }
+
+.nz-meter { margin: 0 2px 6px; }
+.nz-meter__track { position: relative; height: 14px; border-radius: 7px; overflow: hidden; background: var(--surface-3); }
+.nz-meter__track::before, .nz-meter__fill {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #16a34a 0 18.75%, #65a30d 18.75% 43.75%, #d97706 43.75% 62.5%, #dc2626 62.5% 100%);
+}
+.nz-meter__track::before { opacity: .22; }
+.nz-meter__fill { clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0); transition: clip-path .1s linear; }
+.nz-meter__mark { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+.nz-meter__ticks { position: relative; height: 16px; margin-top: 4px; font-size: calc(11px * var(--fs, 1)); color: var(--muted); font-variant-numeric: tabular-nums; }
+.nz-meter__ticks span { position: absolute; top: 0; transform: translateX(-50%); }
+.nz-meter__ticks span:first-child { transform: none; }
+.nz-meter__ticks span:last-child { transform: translateX(-100%); }
+
+.nz-prog { margin: 8px 0 14px; text-align: center; font-size: calc(13.5px * var(--fs, 1)); font-weight: 600; color: var(--text-2); }
+.nz-desc { margin: 8px 0 6px; text-align: center; font-size: calc(14px * var(--fs, 1)); line-height: 1.5; color: var(--text-2); }
+.nz-stats { margin: 0 0 10px; text-align: center; font-size: calc(13.5px * var(--fs, 1)); color: var(--muted); }
+.nz-stats b { color: var(--text); }
+.nz-warn, .nz-err {
+  display: flex; gap: 8px; margin: 0 0 12px; padding: 10px 12px; border-radius: var(--radius-sm); font-size: calc(13.5px * var(--fs, 1)); line-height: 1.5;
+  background: var(--mid-soft); border: 1px solid var(--mid-line); color: var(--on-mid);
+}
+.nz-err { background: var(--bad-soft); border-color: color-mix(in srgb, var(--bad) 30%, var(--surface)); color: var(--on-bad); }
+.nz-warn .ic { flex: none; color: var(--mid-strong); }
+.nz-err .ic { flex: none; color: var(--bad); }
+.nz-actions { display: grid; gap: 8px; margin: 4px 0 6px; }
+.nz-ok { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 10px; border-radius: var(--radius-sm);
+  background: var(--good-soft); color: var(--on-good); font-weight: 600; font-size: calc(14px * var(--fs, 1)); }
+.nz-ok .ic { color: var(--good); }
+.nz-note { margin: 12px 0 0; font-size: calc(12px * var(--fs, 1)); line-height: 1.5; color: var(--muted); text-align: center; }
+
+.nz-legend ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nz-legend li {
+  display: grid; grid-template-columns: 12px 74px minmax(0, 1fr); align-items: center; gap: 8px; padding: 6px 8px;
+  border-radius: var(--radius-sm); font-size: calc(13px * var(--fs, 1)); color: var(--text-2); border: 1px solid transparent;
+}
+.nz-legend li.is-on { background: var(--surface-2); border-color: var(--line); color: var(--text); }
+.nz-legend b { font-variant-numeric: tabular-nums; color: var(--text); }
+.nz-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+
+.nz-cal { margin-top: 12px; font-size: calc(13px * var(--fs, 1)); color: var(--text-2); }
+.nz-cal summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+.nz-cal p { margin: 8px 0; line-height: 1.5; }
+.nz-cal__row { display: flex; gap: 8px; }
+.nz-cal__row .btn-ghost { width: 48px; font-size: calc(18px * var(--fs, 1)); }
+
+/* ---------- Уровень шума в карточке места и в списке ---------- */
+.nz-sum {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 10px 12px; border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--c) 10%, var(--surface)); border: 1px solid color-mix(in srgb, var(--c) 35%, var(--surface));
+}
+.nz-sum > .ic { color: var(--c); }
+.nz-sum b { font-size: calc(18px * var(--fs, 1)); color: var(--c); font-variant-numeric: tabular-nums; }
+.nz-sum span { font-weight: 600; font-size: calc(14px * var(--fs, 1)); }
+.nz-sum small { width: 100%; color: var(--muted); font-size: calc(12px * var(--fs, 1)); }
+.nz-none { margin: 0 0 4px; color: var(--muted); font-size: calc(13.5px * var(--fs, 1)); }
+.nz-tip { display: flex; gap: 8px; margin: 8px 0 0; font-size: calc(13px * var(--fs, 1)); line-height: 1.5; color: var(--text-2); }
+.nz-tip .ic { flex: none; width: 16px; height: 16px; color: var(--mid); margin-top: 2px; }
+.pbody .pact[data-act="noise"] { margin-top: 10px; }
+.plist__noise { display: inline-flex; align-items: center; gap: 2px; color: var(--c); font-weight: 600; }
+.plist__noise .ic { width: 13px; height: 13px; }
+
+/* ---------- Телефон: круглая кнопка над «Сообщить о барьере» ---------- */
+@media (max-width: 760px) {
+  .noise-fab { right: 10px; bottom: 134px; width: 52px; height: 52px; padding: 0; justify-content: center; border-radius: 50%; }
+  .noise-fab__label { display: none; }
+  body.panel-open .noise-fab { visibility: hidden; }
+  .toast { bottom: 200px; }
+  .nz-big b { font-size: calc(56px * var(--fs, 1)); }
+}

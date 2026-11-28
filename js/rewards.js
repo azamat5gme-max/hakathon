@@ -5,7 +5,7 @@
   var BB = window.BB, t = BBI.t, esc = BB.esc;
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'bb-activity-v1';
-  var POINTS = { report: 10, photo: 5, approved: 25, confirm: 5, comment: 3 };
+  var POINTS = { report: 10, photo: 5, approved: 25, confirm: 5, comment: 3, noise: 5 };
   var MISSION_XP = 15, CERT_LEVEL = 2;
   var LEVELS = [
     { xp: 0, icon: 'map-pin' }, { xp: 30, icon: 'eye' }, { xp: 100, icon: 'heart-handshake' },
@@ -19,6 +19,7 @@
     { id: 'conf5', icon: 'checks', ok: function (s) { return s.confirm >= 5; } },
     { id: 'approved', icon: 'shield-check', ok: function (s) { return s.approved >= 1; } },
     { id: 'voice10', icon: 'message-circle', ok: function (s) { return s.comment >= 10; } },
+    { id: 'noise3', icon: 'ear', ok: function (s) { return s.noise >= 3; } },
     { id: 'streak3', icon: 'flame', ok: function (s) { return s.bestStreak >= 3; } },
     { id: 'streak7', icon: 'calendar-check', ok: function (s) { return s.bestStreak >= 7; } }
   ];
@@ -37,7 +38,7 @@
   function setName(v) { try { localStorage.setItem('bb-name', v.trim()); } catch (e) { /* ок */ } }
 
   function summarize(log) {
-    var s = { xp: 0, report: 0, photo: 0, approved: 0, confirm: 0, comment: 0, streak: 0, bestStreak: 0 }, days = {};
+    var s = { xp: 0, report: 0, photo: 0, approved: 0, confirm: 0, comment: 0, noise: 0, streak: 0, bestStreak: 0 }, days = {};
     log.forEach(function (e) {
       s.xp += e.xp || 0;
       if (POINTS[e.type]) s[e.type]++;
@@ -121,7 +122,7 @@
         '<b>' + esc(t('b_' + b.id)) + '</b><small>' + esc(t('b_' + b.id + '_d')) + '</small></div>';
     }).join('');
     var rules = [['map-pin-plus', 'r_report', 10], ['camera', 'r_photo', 5], ['shield-check', 'r_approved', 25], ['checks', 'r_confirm', 5],
-      ['message', 'r_comment', 3], ['target', 'r_mission', MISSION_XP], ['flame', 'r_streak', 5]]
+      ['message', 'r_comment', 3], ['ear', 'r_noise', POINTS.noise], ['target', 'r_mission', MISSION_XP], ['flame', 'r_streak', 5]]
       .map(function (r) { return '<li>' + icon(r[0]) + '<span>' + esc(t(r[1])) + '</span><b>+' + r[2] + '</b></li>'; }).join('');
     box.querySelector('.spanel__box').innerHTML =
       '<button class="spanel__close" type="button" aria-label="Close">' + icon('x') + '</button>' +
@@ -186,7 +187,9 @@
       }
       (r.confirms || []).forEach(function (c) { u(c).xp += POINTS.confirm; });
     });
-    data.comments.forEach(function (c) { if (c.uid) { var a = u(c.uid); a.xp += POINTS.comment; if (c.name && !a.name) a.name = c.name; } });
+    data.comments.forEach(function (c) {
+      if (c.uid) { var a = u(c.uid); a.xp += c.type === 'noise' ? POINTS.noise : POINTS.comment; if (c.name && !a.name) a.name = c.name; }
+    });
     var list = Object.keys(users).map(function (k) { return users[k]; }).sort(function (a, b) { return b.xp - a.xp; }).slice(0, 10);
     if (!list.length) return '<div class="rw-muted">' + esc(t('topEmpty')) + '</div>';
     return '<ol>' + list.map(function (x, i) {
