@@ -330,6 +330,7 @@
   }
   $('nearBtn').addEventListener('click', function () { setNear(!state.me); });
   BB.myLocation = function () { return state.me; };
+  BB.nearMe = function () { setNear(true); };                          // из ИИ-помощника: «что рядом со мной?»
 
   /* ---------- Открыть / закрыть место ---------- */
   function setActive(id) {

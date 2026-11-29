@@ -100,6 +100,12 @@
     return (BBI.lang() === 'en' ? km : km.replace('.', ',')) + ' ' + BBI.t('unitKm');
   };
 
+  /* Пешеходный маршрут до места в Google Картах */
+  BB.routeUrl = function (loc) {
+    var ll = BB_latlng(loc);
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + (+ll[0]).toFixed(6) + ',' + (+ll[1]).toFixed(6) + '&travelmode=walking';
+  };
+
   /* Ссылка, которая сразу открывает это место на карте */
   BB.placeUrl = function (loc) { return location.href.split(/[?#]/)[0] + '?place=' + encodeURIComponent(loc.id); };
 

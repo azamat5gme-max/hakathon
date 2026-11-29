@@ -62,9 +62,9 @@ window.I18N.ky.quick.unshift('Пандус жок деген канча билд
 window.I18N.en.quick.unshift('How many reports about missing ramps?');
 
 /* Как поставить свою метку — ответ бота */
-window.I18N.ru.howtoPin = 'Очень просто\n1. Нажмите зелёную кнопку «+ Сообщить о барьере» внизу.\n2. Нажмите на карту там, где проблема (или «Я здесь»).\n3. Отметьте, что мешает, добавьте фото — и «Добавить на карту».\nВаша метка появится со значком и попадёт в статистику.';
-window.I18N.ky.howtoPin = 'Абдан жөнөкөй\n1. Ылдыйдагы жашыл «+ Тоскоолдук тууралуу кабарлоо» баскычын басыңыз.\n2. Көйгөй бар жерди картадан басыңыз (же «Мен бул жердемин»).\n3. Эмне тоскоол экенин белгилеп, сүрөт кошуп — «Картага кошуу».\nБелгиңиз белгиси менен чыгып, статистикага кошулат.';
-window.I18N.en.howtoPin = 'Easy\n1. Press the green “+ Report a barrier” button at the bottom.\n2. Tap the map where the problem is (or “I’m here”).\n3. Mark what’s wrong, add a photo and press “Add to the map”.\nYour pin appears with a badge and is counted in the stats.';
+window.I18N.ru.howtoPin = 'Очень просто\n1. Нажмите синюю кнопку «Сообщить о барьере» внизу.\n2. Нажмите на карту там, где проблема (или «Я здесь»).\n3. Отметьте, что мешает, добавьте фото — и «Добавить на карту».\nВаша метка появится со значком и попадёт в статистику.';
+window.I18N.ky.howtoPin = 'Абдан жөнөкөй\n1. Ылдыйдагы көк «Тоскоолдук тууралуу кабарлоо» баскычын басыңыз.\n2. Көйгөй бар жерди картадан басыңыз (же «Мен бул жердемин»).\n3. Эмне тоскоол экенин белгилеп, сүрөт кошуп — «Картага кошуу».\nБелгиңиз белгиси менен чыгып, статистикага кошулат.';
+window.I18N.en.howtoPin = 'Easy\n1. Press the blue “Report a barrier” button at the bottom.\n2. Tap the map where the problem is (or “I’m here”).\n3. Mark what’s wrong, add a photo and press “Add to the map”.\nYour pin appears with a badge and is counted in the stats.';
 
 /* ---------- Проверка меток: 2 подтверждения людей + ИИ ---------- */
 Object.assign(window.I18N.ru, {
@@ -79,7 +79,7 @@ Object.assign(window.I18N.ru, {
   approvedBy: 'Подтвердили {n} чел.', aiBy: 'Проверил ИИ', rulesBy: 'Автопроверка',
   savedServer: 'Метку увидят все после подтверждения 2 людьми и проверки ИИ.',
   savedLocal: 'Демо: метка сохраняется в этом браузере.',
-  howtoPin: 'Очень просто\n1. Нажмите зелёную кнопку «+ Сообщить о барьере» внизу.\n2. Нажмите на карту там, где проблема (или «Я здесь»).\n3. Отметьте, что мешает, добавьте фото — и «Добавить на карту».\nСначала метка будет «на проверке». Когда её подтвердят 2 других человека и проверит ИИ, она появится на карте со значком.'
+  howtoPin: 'Очень просто\n1. Нажмите синюю кнопку «Сообщить о барьере» внизу.\n2. Нажмите на карту там, где проблема (или «Я здесь»).\n3. Отметьте, что мешает, добавьте фото — и «Добавить на карту».\nСначала метка будет «на проверке». Когда её подтвердят 2 других человека и проверит ИИ, она появится на карте со значком.'
 });
 Object.assign(window.I18N.ky, {
   pendingBadge: 'Текшерүүдө', pendingInfo: 'Ырастады: {n} / {need}. Белгини адамдар ырастап, ЖИ текшергенде картада чыгат.',
@@ -93,7 +93,7 @@ Object.assign(window.I18N.ky, {
   approvedBy: '{n} адам ырастады', aiBy: 'ЖИ текшерди', rulesBy: 'Автотекшерүү',
   savedServer: 'Белгини 2 адам ырастап, ЖИ текшергенден кийин баары көрөт.',
   savedLocal: 'Демо: белги ушул браузерде сакталат.',
-  howtoPin: 'Абдан жөнөкөй\n1. Ылдыйдагы жашыл «+ Тоскоолдук тууралуу кабарлоо» баскычын басыңыз.\n2. Көйгөй бар жерди картадан басыңыз (же «Мен бул жердемин»).\n3. Эмне тоскоол экенин белгилеп, сүрөт кошуп — «Картага кошуу».\nАдегенде белги «текшерүүдө» болот. Аны дагы 2 адам ырастап, ЖИ текшергенде белгиси менен картада чыгат.'
+  howtoPin: 'Абдан жөнөкөй\n1. Ылдыйдагы көк «Тоскоолдук тууралуу кабарлоо» баскычын басыңыз.\n2. Көйгөй бар жерди картадан басыңыз (же «Мен бул жердемин»).\n3. Эмне тоскоол экенин белгилеп, сүрөт кошуп — «Картага кошуу».\nАдегенде белги «текшерүүдө» болот. Аны дагы 2 адам ырастап, ЖИ текшергенде белгиси менен картада чыгат.'
 });
 Object.assign(window.I18N.en, {
   pendingBadge: 'Under review', pendingInfo: 'Confirmed: {n} of {need}. The pin appears on the map once people confirm it and the AI checks it.',
@@ -107,13 +107,13 @@ Object.assign(window.I18N.en, {
   approvedBy: 'Confirmed by {n} people', aiBy: 'Checked by AI', rulesBy: 'Auto-checked',
   savedServer: 'Everyone will see the pin after 2 people confirm it and the AI checks it.',
   savedLocal: 'Demo: the pin is saved in this browser.',
-  howtoPin: 'Easy\n1. Press the green “+ Report a barrier” button at the bottom.\n2. Tap the map where the problem is (or “I’m here”).\n3. Mark what’s wrong, add a photo and press “Add to the map”.\nFirst the pin is “under review”. Once 2 other people confirm it and the AI checks it, it appears on the map with a badge.'
+  howtoPin: 'Easy\n1. Press the blue “Report a barrier” button at the bottom.\n2. Tap the map where the problem is (or “I’m here”).\n3. Mark what’s wrong, add a photo and press “Add to the map”.\nFirst the pin is “under review”. Once 2 other people confirm it and the AI checks it, it appears on the map with a badge.'
 });
 
 /* Пустая карта — приглашение поставить первую метку */
-window.I18N.ru.noPlaces = 'Пока нет точек — добавьте первую кнопкой «+ Сообщить о барьере»';
-window.I18N.ky.noPlaces = 'Азырынча жерлер жок — биринчисин «+ Тоскоолдук тууралуу кабарлоо» баскычы менен кошуңуз';
-window.I18N.en.noPlaces = 'No places yet — add the first one with “+ Report a barrier”';
+window.I18N.ru.noPlaces = 'Пока нет точек — добавьте первую кнопкой «Сообщить о барьере»';
+window.I18N.ky.noPlaces = 'Азырынча жерлер жок — биринчисин «Тоскоолдук тууралуу кабарлоо» баскычы менен кошуңуз';
+window.I18N.en.noPlaces = 'No places yet — add the first one with “Report a barrier”';
 
 /* В браузере мало места — метка сохранена без фото */
 window.I18N.ru.savedNoPhoto = 'В браузере мало места — метка сохранена без фото';

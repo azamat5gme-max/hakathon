@@ -129,6 +129,7 @@
     var sameCard = current === loc;
     var draft = sameCard && document.getElementById('cText') ? document.getElementById('cText').value : '';
     if (!sameCard && BB.stopSpeak) BB.stopSpeak();
+    if (!sameCard) document.dispatchEvent(new CustomEvent('bb:open', { detail: { id: loc.id } }));   // ИИ-помощник помнит открытое место
     current = loc; n = 0;
     var st = loc.status, color = S[st].color, ll = BB_latlng(loc), comments = BB.comments(loc);
     var lat = ll[0].toFixed(6), lng = ll[1].toFixed(6), title = T(loc.title), issues = BB.issues(loc), good = BB.good(loc);
