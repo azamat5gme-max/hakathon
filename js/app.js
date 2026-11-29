@@ -60,19 +60,24 @@
   /* Статус точки с учётом выбранной группы людей:
      если барьер не мешает выбранной группе — для неё место «доступно».
      Для чувствительных к шуму и свету важнее всего замеры шумомера и проблемы «громко / ярко / людно». */
-  var SENSORY = ['loud', 'brightLight', 'crowded'];
+  /* Проблемы места, которые мешают группе g (по PROBLEMS[…].who в data.js) */
+  function probsFor(loc, g) {
+    return BB.problems(loc).filter(function (p) { return P[p] && (P[p].who || []).indexOf(g) >= 0; });
+  }
   BB.effStatus = function (loc, group) {
     var g = group === undefined ? state.group : group;
     if (!g) return loc.status;
+    var listed = (loc.affects || []).indexOf(g) >= 0, probs = probsFor(loc, g);
     if (g === 'sensory') {
       var nz = BB.noiseLevel ? BB.noiseLevel(loc) : null;
-      var probs = BB.problems(loc).filter(function (p) { return SENSORY.indexOf(p) >= 0 && p !== (nz ? 'loud' : ''); });
-      var st = nz ? nz.status : 'good';                                    // замер шумомера — главный источник
+      if (nz) probs = probs.filter(function (p) { return p !== 'loud'; });    // шум измерен — верим шумомеру
+      var st = nz ? nz.status : 'good';
       if (probs.length) st = worse(st, loc.status === 'good' ? 'mid' : loc.status);   // ярко / людно (и «громко», если не меряли)
-      else if (!nz && loc.affects.indexOf('sensory') >= 0) st = loc.status;
+      else if (!nz && listed) st = loc.status;
       return st;
     }
-    return loc.affects.indexOf(g) >= 0 ? loc.status : 'good';
+    if (!listed && !probs.length) return 'good';                       // этой группе место не мешает
+    return probs.length && loc.status === 'good' ? 'mid' : loc.status;
   };
   function worse(a, b) { var r = { good: 0, mid: 1, bad: 2 }; return r[a] >= r[b] ? a : b; }
 

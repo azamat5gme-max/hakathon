@@ -329,6 +329,17 @@
         (checked && checked.indexOf(k) >= 0 ? ' checked' : '') + '><span>' + (d.icon ? icon(d.icon) : '') + esc(T(d.label)) + '</span></label>';
     }).join('');
   }
+  /* «Что мешает?» — по разделам: передвижение, зрение, слух, шум и понятность, удобства */
+  var KINDS = ['move', 'vision', 'hearing', 'senses', 'amenity', 'other'];
+  function probChips(checked) {
+    return KINDS.map(function (k) {
+      var sub = {};
+      Object.keys(P).forEach(function (p) { if ((P[p].kind || 'other') === k) sub[p] = P[p]; });
+      if (!Object.keys(sub).length) return '';
+      return '<div class="rkind">' + (k === 'other' ? '' : '<div class="rkind__t">' + esc(t('kind_' + k)) + '</div>') +
+        '<div class="rchips">' + chips('prob', sub, 'checkbox', checked) + '</div></div>';
+    }).join('');
+  }
   function sec(i, key, html) { return '<div class="rsec rv" style="--i:' + i + '"><div class="ptitle">' + esc(t(key)) + '</div>' + html + '</div>'; }
   function openForm() {
     var np = noisePreset; noisePreset = null;
@@ -341,7 +352,7 @@
         '<p class="rform__addr">' + icon('map-pin') + '<span id="rAddr" aria-live="polite"></span></p></div>' +
       sec(1, 'sevQ', '<div class="rchips">' + chips('sev', sev, 'radio', [np ? (np.db >= 80 ? 'bad' : 'mid') : 'bad']) + '</div>') +
       sec(2, 'typeQ', '<div class="rchips">' + chips('cat', C, 'radio') + '</div>') +
-      sec(3, 'problemsQ', '<div class="rchips">' + chips('prob', P, 'checkbox', np ? ['loud'] : null) + '</div>') +
+      sec(3, 'problemsQ', probChips(np ? ['loud'] : null)) +
       sec(4, 'whoQ', '<div class="rchips">' + chips('who', G, 'checkbox', np ? ['sensory'] : null) + '</div>') +
       sec(5, 'titleQ', '<input id="rTitle" maxlength="80" placeholder="' + esc(t('titlePh')) + '">' +
         '<div class="mic-wrap"><textarea id="rText" maxlength="600" placeholder="' + esc(t('textPh')) + '" aria-label="' + esc(t('textPh')) + '">' +
@@ -399,9 +410,11 @@
     if (!cat) { BB.toast(t('needType')); return; }
     if (!draft.latlng) return;
     var status = one('sev') || 'bad', affects = all('who'), author = $('rName').value.trim(), probs = all('prob');
-    var sensory = probs.some(function (p) { return ['loud', 'brightLight', 'crowded'].indexOf(p) >= 0; });
-    if (!affects.length && status !== 'good') {                          // не выбрали — значит, мешает всем (шум — только если он отмечен)
-      affects = Object.keys(G).filter(function (g) { return g !== 'sensory' || sensory; });
+    if (!affects.length && status !== 'good') {                          // не выбрали «кому мешает» — берём из типов проблем,
+      probs.forEach(function (p) {                                        // а если и их нет — мешает всем, кто передвигается
+        ((P[p] && P[p].who) || []).forEach(function (g) { if (affects.indexOf(g) < 0) affects.push(g); });
+      });
+      if (!affects.length) affects = ['wheelchair', 'elderly', 'stroller'];
     }
     try { if (author) localStorage.setItem('bb-name', author); } catch (err) { /* ок */ }
     submitReport({

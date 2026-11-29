@@ -118,6 +118,9 @@
   /* ================= Офлайн-«мозг»: ответы по данным карты ================= */
   function norm(s) { return String(s).toLowerCase().replace(/ё/g, 'е'); }
   function detectGroup(s) {
+    if (/(незряч|слеп|слабовид|не вижу|плохо вижу|зрени|брайл|сокур|көзү көрбө|көзү начар|көрбөйм|blind|low vision|visually impaired|braille)/.test(s)) return 'blind';
+    if (/(глух|слабослыш|не слышу|плохо слышу|по слуху|слуховой аппарат|сурдо|жестов|дүлөй|кулагы укпа|начар угам|deaf|hard of hearing|hearing aid|sign language)/.test(s)) return 'deaf';
+    if (/(ментальн|умственн|интеллект|синдром дауна|особенност(ями|и) развития|акыл-эс|cognitive|intellectual|learning disab|down syndrome)/.test(s)) return 'cognitive';
     if (/(инвалид|колясочн|на коляске|на кресле|не хожу|майып|арабача|wheelchair|disabled|can'?t walk|♿)/.test(s)) return 'wheelchair';
     if (/(детск|ребен|малыш|младен|мама|мамы|маме|мамоч|коляск|бала араба|балдар араба|наристе|(^|\s)апа|(^|\s)эне|stroller|pram|baby|child|kids?\b|mom|mother|parent|👶)/.test(s)) return 'stroller';
     if (/(пожил|бабуш|дедуш|пенсион|старик|старушк|трость|ходунк|тяжело ходить|улгайган|карыя|(^|\s)кары|чоң эне|чоң ата|таяк|elderly|senior|old (man|woman|people|person)|grand(ma|pa|mother|father)|cane|walker|🧓)/.test(s)) return 'elderly';
@@ -234,6 +237,16 @@
 
   /* ---------- Статистика сообщений по типам проблем ---------- */
   var PROB_RX = [
+    ['noElevator', /(лифт|elevator|(^|\s)lift)/],
+    ['noTactile', /(тактил|tactile)/],
+    ['noSoundSignal', /(звуковой|звукового|без звука|светофор|traffic light|audible|үн сигнал)/],
+    ['noBraille', /(брайл|braille)/],
+    ['noVisualInfo', /(табло|display|voice.only|announcement)/],
+    ['noSignLanguage', /(сурдо|жестов|sign language)/],
+    ['noToilet', /(туалет|даараткан|toilet|restroom)/],
+    ['noParking', /(парковк|parking|унаа токто)/],
+    ['confusingSigns', /(указател|пиктограм|signage|pictogram)/],
+    ['lowContrast', /(контраст|contrast)/],
     ['steepRamp', /(крут|тик пандус|steep)/],
     ['noRamp', /(пандус|подъ[её]м|съезд|ramp|lift|көтөргүч)/],
     ['highCurb', /(бордюр|curb|kerb)/],

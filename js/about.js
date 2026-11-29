@@ -1,7 +1,7 @@
 /* ================= «О ПРОЕКТЕ»: как пользоваться, для городских служб, доступность, личные данные =================
    При первом посещении (после выбора языка) окно открывается само — как короткое приветствие. */
 (function () {
-  var BB = window.BB, esc = BB.esc, t = BBI.t;
+  var BB = window.BB, esc = BB.esc, t = BBI.t, T = BBI.T, G = window.GROUPS;
   var CODE_URL = 'https://github.com/azamat5gme-max/hakathon';
   var welcome = false;
 
@@ -21,6 +21,10 @@
         '<ol class="ab-steps">' + step(1, 'search', 'abStep1') + step(2, 'map-pin-plus', 'abStep2') +
           step(3, 'users', 'abStep3') + step(4, 'file-text', 'abStep4') + step(5, 'ear', 'abStep5') + '</ol>' +
         (welcome ? '' :
+          '<h3 class="ab-h">' + esc(t('abWhoTitle')) + '</h3><ul class="ab-who">' + Object.keys(G).map(function (g) {
+            return '<li><span class="ab-who__i" aria-hidden="true">' + icon(G[g].icon) + '</span><span><b>' + esc(T(G[g].label)) + '</b> — ' +
+              esc(t('gh_' + g)) + '</span></li>';
+          }).join('') + '</ul>' +
           sec('building-community', 'forCity', 'abCity') +
           sec('accessible', 'abA11yTitle', 'abA11y') +
           sec('ear', 'abNoiseTitle', 'abNoise') +

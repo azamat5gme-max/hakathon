@@ -124,3 +124,14 @@
     max-width: calc(100% - var(--side) - var(--panel) - 24px);
   }
 }
+
+/* «Что мешает?» — разделы: передвижение, зрение, слух, шум и понятность, удобства */
+.rkind + .rkind { margin-top: 10px; }
+.rkind__t { margin: 0 0 6px; font-size: calc(12px * var(--fs, 1)); font-weight: 600; color: var(--text-2); }
+
+/* «О проекте»: для кого эта карта */
+.ab-who { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ab-who li { display: flex; gap: 10px; align-items: flex-start; font-size: calc(13.5px * var(--fs, 1)); line-height: 1.5; color: var(--text-2); }
+.ab-who b { color: var(--text); }
+.ab-who__i { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--surface-2); color: var(--accent); }
+.ab-who__i .ic { width: 17px; height: 17px; }

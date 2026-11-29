@@ -43,7 +43,7 @@ Object.assign(window.I18N.ru, {
   rpFoot: 'Источник: Infranalysis — открытая карта доступности. Картография © участники OpenStreetMap.',
 
   abTitle: 'О проекте', abWelcome: 'Добро пожаловать!',
-  abLead: 'Infranalysis — открытая карта доступности Бишкека. На ней отмечены места, где трудно пройти людям на колясках, пожилым людям и родителям с детскими колясками, — и места, где удобно.',
+  abLead: 'Infranalysis — открытая карта доступности Бишкека. На ней отмечены места, где трудно людям на колясках, незрячим и глухим, пожилым, родителям с детскими колясками и тем, кто чувствителен к шуму, — и места, где удобно.',
   abHowTitle: 'Как пользоваться',
   abStep1: 'Найдите место: поиск, фильтры и кнопка «Рядом со мной». Зелёный — удобно, жёлтый — есть трудности, красный — не пройти.',
   abStep2: 'Сообщите о барьере: нажмите «Сообщить о барьере», отметьте место на карте и, если можете, добавьте фото.',
@@ -101,7 +101,7 @@ Object.assign(window.I18N.ky, {
   rpFoot: 'Булак: Infranalysis — ачык жеткиликтүүлүк картасы. Картография © OpenStreetMap катышуучулары.',
 
   abTitle: 'Долбоор жөнүндө', abWelcome: 'Кош келиңиз!',
-  abLead: 'Infranalysis — Бишкектин ачык жеткиликтүүлүк картасы. Анда майыптар арабачасындагы адамдарга, улгайгандарга жана бала арабасы бар ата-энелерге өтүү кыйын болгон жерлер — жана ыңгайлуу жерлер белгиленген.',
+  abLead: 'Infranalysis — Бишкектин ачык жеткиликтүүлүк картасы. Анда майыптар арабачасындагыларга, көзү көрбөгөн жана укпаган адамдарга, улгайгандарга, бала арабасы бар ата-энелерге жана ызы-чууга сезимталдарга кыйын болгон жерлер — жана ыңгайлуу жерлер белгиленген.',
   abHowTitle: 'Кантип колдонуу керек',
   abStep1: 'Жерди табыңыз: издөө, чыпкалар жана «Жакын жерде» баскычы. Жашыл — ыңгайлуу, сары — кыйынчылыктар бар, кызыл — өтүү мүмкүн эмес.',
   abStep2: 'Тоскоолдук тууралуу кабарлаңыз: «Тоскоолдук тууралуу кабарлоо» баскычын басып, картадан жерди белгилеңиз жана мүмкүн болсо сүрөт кошуңуз.',
@@ -159,7 +159,7 @@ Object.assign(window.I18N.en, {
   rpFoot: 'Source: Infranalysis — open accessibility map. Map data © OpenStreetMap contributors.',
 
   abTitle: 'About the project', abWelcome: 'Welcome!',
-  abLead: 'Infranalysis is an open accessibility map of Bishkek. It shows places that are hard to get through for wheelchair users, elderly people and parents with strollers — and places that are easy.',
+  abLead: 'Infranalysis is an open accessibility map of Bishkek. It shows places that are hard for wheelchair users, blind and deaf people, elderly people, parents with strollers and people sensitive to noise — and places that are easy.',
   abHowTitle: 'How to use it',
   abStep1: 'Find a place: search, filters and the “Near me” button. Green is easy, yellow has difficulties, red is impassable.',
   abStep2: 'Report a barrier: press “Report a barrier”, mark the spot on the map and add a photo if you can.',
